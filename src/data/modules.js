@@ -59,7 +59,7 @@ export const years = [
   {
     year: 2,
     totalCredits: 60,
-    earnedCredits: 18,
+    earnedCredits: 0,
     activeCredits: 24,
     activeCount: 4,
     modules: [
@@ -96,10 +96,6 @@ export const years = [
         task: { title: 'Storyboard', date: 'do 17 dec' },
       },
     ],
-    completed: [
-      { name: 'Frontend Basics 2', credits: 6, grade: 15 },
-      { name: 'Design Systems', credits: 6, grade: 16 },
-      { name: 'Toegankelijkheid', credits: 6, grade: 14 },
-    ],
+    completed: [],
   },
 ]
