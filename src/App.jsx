@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import NextTasks from './components/NextTasks'
 import Notifications from './components/Notifications'
 import ProfileMenu from './components/ProfileMenu'
@@ -15,8 +16,10 @@ import {
   searchIndex,
   searchModules,
 } from './data/topbar'
+import { studyBlocks, unplannedTasks } from './data/calendar'
 import { useRoute } from './hooks/useRoute'
 import { useTimer } from './hooks/useTimer'
+import CalendarPage from './pages/CalendarPage'
 import Overview from './pages/Overview'
 import Styleguide from './pages/Styleguide'
 import './App.css'
@@ -44,6 +47,8 @@ const HEADINGS = {
 function App() {
   const route = useRoute()
   const timer = useTimer(activeTimer)
+  const [blocks, setBlocks] = useState(studyBlocks)
+  const [unplanned, setUnplanned] = useState(unplannedTasks)
 
   if (route === 'styleguide') return <Styleguide />
 
@@ -92,6 +97,18 @@ function App() {
                 />
               ))}
             </section>
+          )}
+
+          {active === 'calendar' && (
+            <CalendarPage
+              blocks={blocks}
+              onAddBlock={(block) => setBlocks((list) => [...list, block])}
+              onRemoveBlock={(id) =>
+                setBlocks((list) => list.filter((b) => b.id !== id))
+              }
+              unplanned={unplanned}
+              setUnplanned={setUnplanned}
+            />
           )}
 
           <a className="app__link type-small-medium" href="#/styleguide">
