@@ -1,4 +1,6 @@
 import NextTasks from './components/NextTasks'
+import Notifications from './components/Notifications'
+import ProfileMenu from './components/ProfileMenu'
 import Search from './components/Search'
 import Sidebar from './components/Sidebar'
 import ThemeToggle from './components/ThemeToggle'
@@ -6,6 +8,8 @@ import Timer from './components/Timer'
 import YearCard from './components/YearCard'
 import { activeTimer, years, navigation } from './data/modules'
 import {
+  user,
+  notifications,
   recentSearches,
   quickLinks,
   searchIndex,
@@ -69,6 +73,8 @@ function App() {
               modules={searchModules}
             />
             <ThemeToggle />
+            <Notifications items={notifications} />
+            <ProfileMenu user={user} onLogout={() => {}} />
           </div>
         </header>
 

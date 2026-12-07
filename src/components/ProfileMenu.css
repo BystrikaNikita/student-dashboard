@@ -1,0 +1,84 @@
+@layer components {
+  .profile {
+    display: inline-block;
+  }
+
+  .profile__button {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: var(--radius-round);
+    background: var(--bg-card);
+    color: var(--primary);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .profile__button:hover {
+    box-shadow: var(--hover-border);
+  }
+
+  .profile__button:has(+ :popover-open) {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .profile__panel {
+    --panel-width: 17.5rem;
+  }
+
+  .profile__user {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-100);
+    padding: var(--space-250);
+  }
+
+  .profile__avatar {
+    display: grid;
+    place-items: center;
+    inline-size: 3.5rem;
+    block-size: 3.5rem;
+    border-radius: var(--radius-round);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .profile__program {
+    color: var(--text-meta-aa);
+  }
+
+  .profile__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-025);
+    padding: var(--space-100);
+  }
+
+  .profile__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-150);
+    inline-size: 100%;
+    padding: 0.625rem var(--space-150);
+    border-radius: 0.625rem;
+    text-align: start;
+    transition: background-color 0.15s ease;
+  }
+
+  .profile__item:hover {
+    background: var(--bg-soft);
+  }
+
+  .profile__item--danger {
+    color: var(--status-overdue);
+  }
+
+  .profile__item--danger:hover {
+    background: var(--status-overdue-soft);
+  }
+}

@@ -1,0 +1,158 @@
+@layer components {
+  .notifications {
+    display: inline-block;
+  }
+
+  .notifications__button {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+    border-radius: var(--radius-round);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .notifications__button:hover {
+    box-shadow: var(--hover-border);
+  }
+
+  /* Open: soft primary fill; hovering adds the inner border. */
+  .notifications__button:has(+ :popover-open) {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .notifications__dot {
+    position: absolute;
+    inset-block-start: 0.5rem;
+    inset-inline-end: 0.625rem;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-round);
+    background: var(--status-overdue);
+    box-shadow: 0 0 0 0.125rem var(--bg-card);
+  }
+
+  .notifications__button:has(+ :popover-open) .notifications__dot {
+    box-shadow: 0 0 0 0.125rem var(--primary-soft);
+  }
+
+  .notifications__panel {
+    --panel-width: 23.75rem;
+  }
+
+  .notifications__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+    padding: var(--space-200) var(--space-250);
+  }
+
+  .notifications__count {
+    padding: var(--space-025) var(--space-100);
+    border-radius: var(--radius-round);
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .notifications__mark-all {
+    margin-inline-start: auto;
+    color: var(--primary);
+    border-radius: var(--radius-small);
+  }
+
+  .notifications__mark-all:hover:not(:disabled) {
+    text-decoration: underline;
+  }
+
+  .notifications__mark-all:disabled {
+    color: var(--text-meta-aa);
+    cursor: default;
+  }
+
+  /* A single notification */
+  .notification {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-150);
+    inline-size: 100%;
+    padding: 0.875rem var(--space-250);
+    text-align: start;
+    color: var(--text-secondary);
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .notification[data-read='false'] {
+    background: var(--bg-soft);
+    color: var(--text-primary);
+  }
+
+  .notification:hover {
+    box-shadow: var(--hover-border);
+  }
+
+  .notification__icon {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: 0.625rem;
+  }
+
+  .notification__icon--overdue {
+    background: var(--status-overdue-soft);
+    color: var(--status-overdue);
+  }
+
+  .notification__icon--lesson {
+    background: var(--primary-soft);
+    color: var(--primary);
+  }
+
+  .notification__icon--resit {
+    background: var(--status-resit-soft);
+    color: var(--status-resit);
+  }
+
+  .notification__text {
+    flex: 1;
+    min-inline-size: 0;
+    display: grid;
+    gap: var(--space-050);
+  }
+
+  .notification__time {
+    color: var(--text-meta-aa);
+  }
+
+  .notification__dot {
+    flex-shrink: 0;
+    align-self: center;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-round);
+    background: var(--primary);
+  }
+
+  .notifications__footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-050);
+    padding: var(--space-150) var(--space-250);
+    color: var(--primary);
+  }
+
+  .notifications__footer:hover {
+    text-decoration: underline;
+  }
+}
