@@ -1,7 +1,13 @@
+import Calendar from '../components/Calendar'
 import Icon from '../components/Icon'
 import ModuleCard from '../components/ModuleCard'
 import StudyChart from '../components/StudyChart'
-import { dashboardModules, periods } from '../data/dashboard'
+import {
+  dashboardModules,
+  calendarMarks,
+  periods,
+  today,
+} from '../data/dashboard'
 import './Overview.css'
 
 export default function Overview() {
@@ -11,6 +17,10 @@ export default function Overview() {
     <div className="overview">
       <div className="overview__grid">
         <StudyChart periods={periods} />
+
+        <section className="panel agenda" aria-label="Kalender">
+          <Calendar today={today} marks={calendarMarks} />
+        </section>
 
         <section className="panel modules" aria-labelledby="modules-title">
           <div className="panel__header">
