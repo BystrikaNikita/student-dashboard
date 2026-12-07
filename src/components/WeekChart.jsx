@@ -1,11 +1,13 @@
 import { formatHours } from '../utils/format'
+import PlanBar from './PlanBar'
 import './StudyChart.css' // shared bar and legend styles
 import './WeekChart.css'
 
 const HEIGHT = 8 // rem, highest bar
 
 /**
- * Study time per week: custom SVG chart. Bars are fixed slots, so switching the
+ * Study time per week: custom SVG chart with the same bars as the study chart on
+ * the overview (done fills the planned outline). Bars are fixed slots, so switching the
  * range moves and grows them with a CSS transition on the SVG geometry.
  */
 export default function WeekChart({ weeks, allWeeks, currentWeek }) {
@@ -19,11 +21,11 @@ export default function WeekChart({ weeks, allWeeks, currentWeek }) {
           const i = weeks.indexOf(w)
           const shown = i !== -1
           const x = shown ? i * slotWidth : 0
-          const width = shown ? slotWidth * 0.4 : 0
-          const bar = (hours, shift) => {
+          const width = shown ? slotWidth - 1.2 : 0
+          const bar = (hours) => {
             const h = shown ? (hours / max) * HEIGHT : 0
             return {
-              x: `${x + slotWidth * shift}%`,
+              x: `${shown ? x + 0.6 : 0}%`,
               width: `${width}%`,
               height: `${h}rem`,
               y: `${HEIGHT - h + 0.125}rem`,
@@ -39,12 +41,13 @@ export default function WeekChart({ weeks, allWeeks, currentWeek }) {
               <title>
                 {`Week ${w.week}: ${formatHours(w.done)} gedaan van ${formatHours(w.planned)} gepland`}
               </title>
-              <rect
-                className="chart__planned"
-                style={bar(w.planned, 0.08)}
-                pathLength="100"
+              <PlanBar
+                planned={bar(w.planned)}
+                done={bar(w.done)}
+                shape={bar(Math.max(w.planned, w.done))}
+                plannedClass="chart__planned"
+                doneClass="chart__done"
               />
-              <rect className="chart__done" style={bar(w.done, 0.52)} />
               <text x={`${x + slotWidth / 2}%`} y={`${HEIGHT + 1.5}rem`}>
                 Wk {w.week}
               </text>

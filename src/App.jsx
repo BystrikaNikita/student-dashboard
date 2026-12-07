@@ -93,7 +93,7 @@ function App() {
   )
   const eyebrow =
     active === 'statistics'
-      ? `Semester 1 · week ${shownWeeks[0].week} – ${shownWeeks.at(-1).week}`
+      ? `Semester 1 · week ${[...new Set([shownWeeks[0].week, shownWeeks.at(-1).week])].join(' – ')}`
       : heading.eyebrow
 
   return (

@@ -1,3 +1,4 @@
+import DayChart from '../components/DayChart'
 import Icon from '../components/Icon'
 import WeekChart from '../components/WeekChart'
 import {
@@ -9,6 +10,7 @@ import {
   ranges,
   studyWeeks,
 } from '../data/statistics'
+import { periods } from '../data/dashboard'
 import { formatHours } from '../utils/format'
 import './StatisticsPage.css'
 
@@ -19,9 +21,13 @@ export default function StatisticsPage({ rangeId }) {
   const range = ranges.find((r) => r.id === rangeId)
   const weeks = studyWeeks.slice(-range.weeks)
   const current = studyWeeks.at(-1)
+  // One week is shown per day; "average per week" then covers the semester.
+  const isWeek = range.weeks === 1
+  const averaged = isWeek ? studyWeeks : weeks
   // the current week is not finished yet, so it does not count for "done"
-  const averageDone = formatHours(average(weeks.slice(0, -1), 'done'))
-  const averagePlanned = formatHours(average(weeks, 'planned'))
+  const averageDone = formatHours(average(averaged.slice(0, -1), 'done'))
+  const averagePlanned = formatHours(average(averaged, 'planned'))
+  const days = periods[0].points.map((p) => ({ ...p, day: p.label }))
   const behind = keyFigures.modulesTotal - keyFigures.modulesOnTrack
 
   const figures = [
@@ -69,18 +75,30 @@ export default function StatisticsPage({ rangeId }) {
         <section className="panel" aria-labelledby="week-time-title">
           <div className="panel__header">
             <h2 id="week-time-title" className="type-h2">
-              Studietijd per week
+              Studietijd per {isWeek ? 'dag' : 'week'}
             </h2>
             <ul className="legend type-small-medium">
-              <li data-kind="done">Gedaan · gem. {averageDone}</li>
-              <li data-kind="planned">Gepland · gem. {averagePlanned}</li>
+              <li data-kind="done">
+                Gedaan ·{' '}
+                {isWeek ? formatHours(current.done) : `gem. ${averageDone}`}
+              </li>
+              <li data-kind="planned">
+                Gepland ·{' '}
+                {isWeek
+                  ? formatHours(current.planned)
+                  : `gem. ${averagePlanned}`}
+              </li>
             </ul>
           </div>
-          <WeekChart
-            weeks={weeks}
-            allWeeks={studyWeeks}
-            currentWeek={current.week}
-          />
+          {isWeek ? (
+            <DayChart days={days} today={periods[0].current} />
+          ) : (
+            <WeekChart
+              weeks={weeks}
+              allWeeks={studyWeeks}
+              currentWeek={current.week}
+            />
+          )}
         </section>
 
         <section className="insight" aria-labelledby="insight-title">
