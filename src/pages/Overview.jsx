@@ -2,15 +2,17 @@ import Calendar from '../components/Calendar'
 import Icon from '../components/Icon'
 import ModuleCard from '../components/ModuleCard'
 import StudyChart from '../components/StudyChart'
+import TodoList from '../components/TodoList'
 import {
   dashboardModules,
   calendarMarks,
   periods,
+  tasks,
   today,
 } from '../data/dashboard'
 import './Overview.css'
 
-export default function Overview() {
+export default function Overview({ timer }) {
   const behind = dashboardModules.filter((m) => m.status === 'behind').length
 
   return (
@@ -18,8 +20,9 @@ export default function Overview() {
       <div className="overview__grid">
         <StudyChart periods={periods} />
 
-        <section className="panel agenda" aria-label="Kalender">
+        <section className="panel agenda" aria-label="Kalender en taken">
           <Calendar today={today} marks={calendarMarks} />
+          <TodoList tasks={tasks} timer={timer} />
         </section>
 
         <section className="panel modules" aria-labelledby="modules-title">
@@ -37,7 +40,7 @@ export default function Overview() {
           <ul className="modules__grid">
             {dashboardModules.map((m) => (
               <li key={m.module}>
-                <ModuleCard {...m} />
+                <ModuleCard {...m} timer={timer} />
               </li>
             ))}
           </ul>

@@ -1,8 +1,9 @@
 import Sidebar from './components/Sidebar'
 import ThemeToggle from './components/ThemeToggle'
 import YearCard from './components/YearCard'
-import { years, navigation } from './data/modules'
+import { activeTimer, years, navigation } from './data/modules'
 import { useRoute } from './hooks/useRoute'
+import { useTimer } from './hooks/useTimer'
 import Overview from './pages/Overview'
 import Styleguide from './pages/Styleguide'
 import './App.css'
@@ -29,6 +30,7 @@ const HEADINGS = {
 
 function App() {
   const route = useRoute()
+  const timer = useTimer(activeTimer)
 
   if (route === 'styleguide') return <Styleguide />
 
@@ -54,12 +56,17 @@ function App() {
         </header>
 
         <main className="app__main">
-          {active === 'overview' && <Overview />}
+          {active === 'overview' && <Overview timer={timer} />}
 
           {active === 'modules' && (
             <section className="app__section" aria-label="Studiejaren">
               {years.map((year, i) => (
-                <YearCard key={year.year} {...year} defaultOpen={i === 0} />
+                <YearCard
+                  key={year.year}
+                  {...year}
+                  defaultOpen={i === 0}
+                  timer={timer}
+                />
               ))}
             </section>
           )}
