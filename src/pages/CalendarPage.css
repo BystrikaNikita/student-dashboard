@@ -42,6 +42,13 @@
     margin-inline-start: auto;
   }
 
+  @container calendar-page (max-width: 32rem) {
+    .planner__add {
+      justify-content: center;
+      inline-size: 100%;
+    }
+  }
+
   .icon-button:disabled {
     opacity: var(--opacity-40);
     cursor: default;

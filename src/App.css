@@ -159,6 +159,21 @@
       white-space: nowrap;
     }
 
+    /* Own row under the title: period on the left, buttons on the right. */
+    .app__top-actions {
+      justify-content: flex-end;
+      inline-size: 100%;
+      gap: var(--space-100);
+    }
+
+    /* The period shrinks a little before a button wraps to a new line. */
+    .app__range {
+      flex: 1 1 0;
+      min-inline-size: 6rem;
+      max-inline-size: max-content;
+      margin-inline-end: auto;
+    }
+
     .app .search-field {
       justify-content: center;
       inline-size: 2.75rem;
@@ -173,6 +188,10 @@
       min-block-size: 0;
       block-size: auto;
       padding: var(--space-100);
+      /* Room for the profile button, the fifth tab (ProfileMenu.css) */
+      padding-inline-end: calc(
+        var(--space-100) + (100% - 2 * var(--space-100)) / 5
+      );
       border-block-start: 0.0625rem solid var(--line);
     }
 

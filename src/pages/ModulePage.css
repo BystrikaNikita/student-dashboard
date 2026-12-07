@@ -273,4 +273,26 @@
   .module-task__due {
     color: var(--task-color);
   }
+
+  /* Narrow: the due date moves under the title, the timer button stays right. */
+  @container module-page (max-width: 32rem) {
+    .module-task {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: var(--space-150);
+      row-gap: 0;
+    }
+
+    .module-task__date {
+      grid-area: 1 / 1 / span 2;
+    }
+
+    .module-task__due {
+      grid-area: 2 / 2;
+    }
+
+    .module-task .icon-button {
+      grid-area: 1 / 3 / span 2;
+    }
+  }
 }

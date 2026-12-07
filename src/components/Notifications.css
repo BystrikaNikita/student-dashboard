@@ -47,6 +47,18 @@
     --panel-width: 23.75rem;
   }
 
+  /* Mobile: the bell is not at the screen edge, so the panel takes the page
+     width (equal margins) and only follows the button vertically. */
+  @media (max-width: 48rem) {
+    .notifications__panel {
+      position-area: none;
+      position-anchor: auto;
+      inset: anchor(bottom) var(--page-margin) auto;
+      inline-size: auto;
+      max-inline-size: none;
+    }
+  }
+
   .notifications__header {
     display: flex;
     align-items: center;
