@@ -1,0 +1,194 @@
+import Icon from '../components/Icon'
+import WeekChart from '../components/WeekChart'
+import {
+  credits,
+  HOURS_PER_CREDIT,
+  insight,
+  keyFigures,
+  moduleTime,
+  ranges,
+  studyWeeks,
+} from '../data/statistics'
+import { formatHours } from '../utils/format'
+import './StatisticsPage.css'
+
+const average = (list, field) =>
+  list.reduce((sum, w) => sum + w[field], 0) / list.length
+
+export default function StatisticsPage({ rangeId }) {
+  const range = ranges.find((r) => r.id === rangeId)
+  const weeks = studyWeeks.slice(-range.weeks)
+  const current = studyWeeks.at(-1)
+  // the current week is not finished yet, so it does not count for "done"
+  const averageDone = formatHours(average(weeks.slice(0, -1), 'done'))
+  const averagePlanned = formatHours(average(weeks, 'planned'))
+  const behind = keyFigures.modulesTotal - keyFigures.modulesOnTrack
+
+  const figures = [
+    {
+      label: 'Gedaan deze week',
+      value: formatHours(current.done),
+      note: `van ${formatHours(current.planned)} gepland`,
+    },
+    {
+      label: 'Gemiddeld per week',
+      value: averageDone,
+      note: `gepland: ${averagePlanned}`,
+    },
+    {
+      label: 'Modules op schema',
+      value: `${keyFigures.modulesOnTrack} / ${keyFigures.modulesTotal}`,
+      note: `${behind} lopen achter`,
+      alert: true,
+    },
+    {
+      label: 'Taken op tijd',
+      value: `${keyFigures.tasksOnTime} / ${keyFigures.tasksTotal}`,
+      note: `${keyFigures.tasksLate} te laat dit semester`,
+      alert: true,
+    },
+  ]
+
+  return (
+    <div className="statistics">
+      <ul className="figures">
+        {figures.map((f) => (
+          <li key={f.label} className="figure">
+            <p className="type-small-medium figure__label">{f.label}</p>
+            <p className="type-display">{f.value}</p>
+            <p
+              className={`type-small-medium${f.alert ? ' figure__alert' : ''}`}
+            >
+              {f.note}
+            </p>
+          </li>
+        ))}
+      </ul>
+
+      <div className="statistics__row">
+        <section className="panel" aria-labelledby="week-time-title">
+          <div className="panel__header">
+            <h2 id="week-time-title" className="type-h2">
+              Studietijd per week
+            </h2>
+            <ul className="legend type-small-medium">
+              <li data-kind="done">Gedaan · gem. {averageDone}</li>
+              <li data-kind="planned">Gepland · gem. {averagePlanned}</li>
+            </ul>
+          </div>
+          <WeekChart
+            weeks={weeks}
+            allWeeks={studyWeeks}
+            currentWeek={current.week}
+          />
+        </section>
+
+        <section className="insight" aria-labelledby="insight-title">
+          <p className="type-label insight__soft">Inzicht</p>
+          <h2 id="insight-title" className="type-h2">
+            {insight.title}
+          </h2>
+          <p className="insight__soft">{insight.text}</p>
+          <a className="insight__action type-body-strong" href="#/calendar">
+            <Icon name="plus" size={16} />
+            {insight.action}
+          </a>
+        </section>
+      </div>
+
+      <div className="statistics__row">
+        <section className="panel module-time">
+          <table>
+            <caption>
+              <span className="type-h2">Tijd per module</span>{' '}
+              <span className="type-small module-time__meta">
+                norm = sp × {HOURS_PER_CREDIT}u
+              </span>
+            </caption>
+            <thead className="type-label">
+              <tr>
+                <th scope="col">Module</th>
+                <th scope="col" className="module-time__extra">
+                  sp
+                </th>
+                <th scope="col">Gestudeerd</th>
+                <th scope="col">Van de norm</th>
+                <th scope="col" className="module-time__extra">
+                  Nog nodig
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              {moduleTime.map((m) => {
+                const norm = m.credits * HOURS_PER_CREDIT
+                const percent = Math.round((m.hours / norm) * 100)
+                return (
+                  <tr key={m.name} data-behind={m.behind || undefined}>
+                    <th scope="row">{m.name}</th>
+                    <td className="module-time__extra">{m.credits}</td>
+                    <td>{m.hours}u</td>
+                    <td>
+                      <span className="module-time__norm">
+                        <span className="module-time__bar" aria-hidden="true">
+                          <span style={{ inlineSize: `${percent}%` }} />
+                        </span>
+                        <span className="type-small-medium">
+                          {percent}%
+                          {m.behind && (
+                            <span className="visually-hidden">
+                              , loopt achter
+                            </span>
+                          )}
+                        </span>
+                      </span>
+                    </td>
+                    <td className="module-time__extra">± {norm - m.hours}u</td>
+                  </tr>
+                )
+              })}
+            </tbody>
+          </table>
+        </section>
+
+        <section className="panel" aria-labelledby="credits-title">
+          <h2 id="credits-title" className="type-h2">
+            Studiepunten
+          </h2>
+          <p className="credits__total">
+            <strong className="type-figure">{credits.earned}</strong>{' '}
+            <span className="type-small">
+              / {credits.total} sp · Bachelor MCT
+            </span>
+          </p>
+          <div className="credits__bar" aria-hidden="true">
+            <span style={{ flexGrow: credits.earned }} data-kind="earned" />
+            <span style={{ flexGrow: credits.active }} data-kind="active" />
+            <span
+              style={{
+                flexGrow: credits.total - credits.earned - credits.active,
+              }}
+            />
+          </div>
+          <dl className="credits__list">
+            <div>
+              <dt className="type-body-medium">
+                Behaald
+                <span className="type-small">Jaar 1 · 9 sp nog open</span>
+              </dt>
+              <dd className="type-body-strong">{credits.earned} sp</dd>
+            </div>
+            <div>
+              <dt className="type-body-medium">
+                Bezig dit jaar
+                <span className="type-small">
+                  6 modules · examens in januari
+                </span>
+              </dt>
+              <dd className="type-body-strong">{credits.active} sp</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+    </div>
+  )
+}

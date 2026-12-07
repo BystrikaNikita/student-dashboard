@@ -17,10 +17,12 @@ import {
   searchModules,
 } from './data/topbar'
 import { studyBlocks, unplannedTasks } from './data/calendar'
+import { ranges, studyWeeks } from './data/statistics'
 import { useRoute } from './hooks/useRoute'
 import { useTimer } from './hooks/useTimer'
 import CalendarPage from './pages/CalendarPage'
 import Overview from './pages/Overview'
+import StatisticsPage from './pages/StatisticsPage'
 import Styleguide from './pages/Styleguide'
 import './App.css'
 
@@ -47,6 +49,7 @@ const HEADINGS = {
 function App() {
   const route = useRoute()
   const timer = useTimer(activeTimer)
+  const [rangeId, setRangeId] = useState(ranges[0].id)
   const [blocks, setBlocks] = useState(studyBlocks)
   const [unplanned, setUnplanned] = useState(unplannedTasks)
 
@@ -55,6 +58,13 @@ function App() {
   const [section] = route.split('/')
   const active = section in HEADINGS ? section : 'overview'
   const heading = HEADINGS[active]
+  const shownWeeks = studyWeeks.slice(
+    -ranges.find((r) => r.id === rangeId).weeks,
+  )
+  const eyebrow =
+    active === 'statistics'
+      ? `Semester 1 · week ${shownWeeks[0].week} – ${shownWeeks.at(-1).week}`
+      : heading.eyebrow
 
   return (
     <div className="app">
@@ -65,11 +75,25 @@ function App() {
         <header className="app__topbar">
           <div className="app__heading">
             <div className="app__header">
-              <p className="type-small app__eyebrow">{heading.eyebrow}</p>
+              <p className="type-small app__eyebrow">{eyebrow}</p>
               <h1 className="type-h1">{heading.title}</h1>
             </div>
           </div>
           <div className="app__top-actions">
+            {active === 'statistics' && (
+              <select
+                className="app__range type-small-medium"
+                aria-label="Periode"
+                value={rangeId}
+                onChange={(e) => setRangeId(e.target.value)}
+              >
+                {ranges.map((r) => (
+                  <option key={r.id} value={r.id}>
+                    {r.label}
+                  </option>
+                ))}
+              </select>
+            )}
             <Timer timer={timer} />
             <Search
               index={searchIndex}
@@ -110,6 +134,8 @@ function App() {
               setUnplanned={setUnplanned}
             />
           )}
+
+          {active === 'statistics' && <StatisticsPage rangeId={rangeId} />}
 
           <a className="app__link type-small-medium" href="#/styleguide">
             Bekijk de style guide
