@@ -253,4 +253,53 @@
       inline-size: 100%;
     }
   }
+
+  /* Mobile: scrolling up a little brings the top bar buttons back. Pure CSS:
+     a scroll-state query knows in which direction the page was last scrolled.
+     Browsers without it simply scroll the buttons away with the page. */
+  @media (max-width: 48rem) {
+    @supports (container-type: scroll-state) {
+      html {
+        container-type: scroll-state;
+        /* Focused elements don't end up behind the buttons. */
+        scroll-padding-block-start: 5rem;
+      }
+
+      /* Without its own box the header can't limit how long the row sticks. */
+      .app__topbar {
+        display: contents;
+      }
+
+      .app__heading {
+        padding: var(--space-200) var(--page-margin) var(--space-050);
+      }
+
+      /* Moved with the inset, not with translate: a transform would drag the
+         fixed timer and profile button along. */
+      .app__top-actions {
+        position: sticky;
+        inset-block-start: -5rem;
+        /* Same layer as the profile button, which sits on top of the tab bar. */
+        z-index: 21;
+        padding: var(--space-100) var(--page-margin) var(--space-200);
+        /* See-through row: taps between the buttons reach the page below. */
+        pointer-events: none;
+        transition: inset-block-start 0.25s ease;
+      }
+
+      .app__top-actions > * {
+        pointer-events: auto;
+      }
+
+      .app__top-actions:focus-within {
+        inset-block-start: 0;
+      }
+
+      @container scroll-state(scrolled: top) {
+        .app__top-actions {
+          inset-block-start: 0;
+        }
+      }
+    }
+  }
 }
