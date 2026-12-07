@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { flushSync } from 'react-dom'
 import { tasks } from '../data/dashboard'
 import { formatClock, slugify } from '../utils/format'
@@ -16,28 +17,27 @@ export default function Timer({ timer }) {
   const time = formatClock(seconds)
   const isIdle = !isRunning && seconds === 0
   const state = isRunning ? 'loopt' : 'gepauzeerd'
+  const buttonRef = useRef(null)
+  const toggleRef = useRef(null)
 
   // Buttons that disappear with the state change hand their focus on, so the
   // panel stays open for keyboard users.
-  const startTask = (e, t) => {
-    const panel = e.currentTarget.closest('.js-timer-panel')
+  const startTask = (t) => {
     flushSync(() => timer.start(t.title, t.module))
-    panel.querySelector('.js-timer-toggle').focus()
+    toggleRef.current.focus()
   }
 
-  const stopTimer = (e) => {
-    e.currentTarget
-      .closest('.js-timer')
-      .querySelector('.js-timer-button')
-      .focus()
+  const stopTimer = () => {
+    buttonRef.current.focus()
     stop()
   }
 
   return (
-    <div className="timer js-timer">
+    <div className="timer">
       <button
         type="button"
-        className="timer__button js-timer-button type-body-strong"
+        ref={buttonRef}
+        className="timer__button type-body-strong"
         aria-label={
           isIdle ? 'Timer: taak starten' : `Timer ${state}: ${time}. ${task}`
         }
@@ -47,11 +47,7 @@ export default function Timer({ timer }) {
       </button>
 
       <div className="timer__wrap">
-        <div
-          className="timer__panel js-timer-panel"
-          role="group"
-          aria-label="Timer"
-        >
+        <div className="timer__panel" role="group" aria-label="Timer">
           {isIdle ? (
             <>
               <div>
@@ -60,11 +56,7 @@ export default function Timer({ timer }) {
               </div>
               <ul className="timer__tasks">
                 {tasks.map((t) => (
-                  <TaskRow
-                    key={t.id}
-                    task={t}
-                    onStart={(e) => startTask(e, t)}
-                  />
+                  <TaskRow key={t.id} task={t} onStart={() => startTask(t)} />
                 ))}
               </ul>
             </>
@@ -84,7 +76,8 @@ export default function Timer({ timer }) {
               <div className="timer__actions">
                 <button
                   type="button"
-                  className="timer__action timer__action--primary js-timer-toggle type-small-medium"
+                  ref={toggleRef}
+                  className="timer__action timer__action--primary type-small-medium"
                   onClick={toggle}
                 >
                   <Icon name={isRunning ? 'pause' : 'start'} size={16} />

@@ -29,6 +29,7 @@ export default function ModuleCard({
   href = `/modules/${slugify(name)}`,
   timer,
   compact = false,
+  linkProps,
 }) {
   const isActive = timer?.isActive(task.title) ?? false
   const state =
@@ -41,7 +42,7 @@ export default function ModuleCard({
 
       <div className="module-card__title">
         <h3 className="type-h2">
-          <a className="module-card__link" href={href}>
+          <a {...linkProps} className="module-card__link" href={href}>
             {name}
           </a>
         </h3>

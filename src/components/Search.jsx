@@ -40,6 +40,14 @@ export default function Search({ index, recent, quickLinks, modules }) {
   const listId = useId()
   const dialogRef = useRef(null)
   const inputRef = useRef(null)
+  // Links and buttons of the suggestions in reading order, for the arrow keys.
+  const suggestionRefs = useRef([])
+  const suggestionRef = (position) => (el) => {
+    suggestionRefs.current[position] = el
+    return () => {
+      suggestionRefs.current[position] = null
+    }
+  }
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
 
@@ -97,9 +105,7 @@ export default function Search({ index, recent, quickLinks, modules }) {
       return
     }
 
-    const items = [
-      ...dialogRef.current.querySelectorAll('.js-suggestions :is(a, button)'),
-    ]
+    const items = suggestionRefs.current.filter(Boolean)
     const next = items.indexOf(document.activeElement) + step
     if (next < 0) inputRef.current.focus()
     else items[Math.min(next, items.length - 1)]?.focus()
@@ -237,7 +243,7 @@ export default function Search({ index, recent, quickLinks, modules }) {
               })}
             </div>
           ) : (
-            <div className="suggestions js-suggestions">
+            <div className="suggestions">
               <section aria-labelledby={`${listId}-recent`}>
                 <h2
                   className="type-label search-dialog__label"
@@ -246,9 +252,10 @@ export default function Search({ index, recent, quickLinks, modules }) {
                   Recent gezocht
                 </h2>
                 <ul className="chips">
-                  {recent.map((r) => (
+                  {recent.map((r, i) => (
                     <li key={r}>
                       <button
+                        ref={suggestionRef(i)}
                         type="button"
                         className="chip type-body-medium"
                         onClick={() => {
@@ -274,9 +281,14 @@ export default function Search({ index, recent, quickLinks, modules }) {
                   Snel naar
                 </h2>
                 <ul className="tiles">
-                  {quickLinks.map((t) => (
+                  {quickLinks.map((t, i) => (
                     <li key={t.id}>
-                      <a className="tile" href={t.href} onClick={close}>
+                      <a
+                        ref={suggestionRef(recent.length + i)}
+                        className="tile"
+                        href={t.href}
+                        onClick={close}
+                      >
                         <span className={`tile__icon tile__icon--${t.tone}`}>
                           <Icon name={t.icon} size={20} />
                         </span>
@@ -298,13 +310,19 @@ export default function Search({ index, recent, quickLinks, modules }) {
                   Mijn modules
                 </h2>
                 {/* Same card as on the overview; following its link closes. */}
-                <ul
-                  className="search-modules"
-                  onClick={(e) => e.target.closest('a') && close()}
-                >
-                  {modules.map((m) => (
+                <ul className="search-modules">
+                  {modules.map((m, i) => (
                     <li key={m.module}>
-                      <ModuleCard {...m} compact />
+                      <ModuleCard
+                        {...m}
+                        compact
+                        linkProps={{
+                          ref: suggestionRef(
+                            recent.length + quickLinks.length + i,
+                          ),
+                          onClick: close,
+                        }}
+                      />
                     </li>
                   ))}
                 </ul>
