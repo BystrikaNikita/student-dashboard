@@ -109,7 +109,7 @@ function App() {
                 variant="soft"
                 icon="chevron-left"
                 label="Terug naar modules"
-                onClick={() => window.location.assign('/modules')}
+                href="/modules"
               />
             )}
             <div className="app__header">
