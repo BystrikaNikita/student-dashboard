@@ -1,0 +1,276 @@
+@layer components {
+  .module-page {
+    container: module-page / inline-size;
+  }
+
+  .module-page__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--section-space);
+  }
+
+  .module-page__side {
+    display: grid;
+    align-content: start;
+    gap: var(--space-200);
+  }
+
+  /* Wide: two columns, tasks across the full width. */
+  @container module-page (min-width: 56rem) {
+    .module-page__grid {
+      grid-template-columns: minmax(0, 1fr) 22.8125rem;
+    }
+
+    .module-tasks {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .progress-card,
+  .about,
+  .week-time {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-150);
+  }
+
+  .progress-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-100);
+  }
+
+  .progress-card__figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-100);
+    color: var(--text-secondary);
+  }
+
+  .progress-card__figure .type-figure {
+    color: var(--text-primary);
+  }
+
+  .progress-card__bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+    color: var(--status-on-track);
+  }
+
+  .progress-card__bar[data-behind='true'] {
+    color: var(--status-overdue);
+  }
+
+  .progress-card progress {
+    flex: 1;
+    min-inline-size: 0;
+    appearance: none;
+    block-size: 0.5rem;
+    border: 0;
+    border-radius: var(--radius-round);
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .progress-card progress::-webkit-progress-bar {
+    background: var(--line);
+  }
+
+  .progress-card progress::-webkit-progress-value {
+    background: currentColor;
+    border-radius: var(--radius-round);
+  }
+
+  .progress-card progress::-moz-progress-bar {
+    background: currentColor;
+    border-radius: var(--radius-round);
+  }
+
+  .progress-card__list > div {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-050) var(--space-100);
+    padding-block: var(--space-100);
+  }
+
+  .progress-card__list dt {
+    color: var(--text-meta-aa);
+  }
+
+  .about__text,
+  .about__goals {
+    color: var(--text-secondary);
+  }
+
+  .about__goals {
+    display: grid;
+    gap: var(--space-150);
+    padding-inline-start: var(--space-200);
+    list-style: disc;
+  }
+
+  .about__goals li::marker {
+    color: var(--primary);
+  }
+
+  .about__link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    justify-self: start;
+    gap: var(--space-050);
+    color: var(--primary);
+  }
+
+  .about__link:hover {
+    text-decoration: underline;
+  }
+
+  .study-sheet {
+    inline-size: min(28rem, 100% - 2rem);
+    margin: auto;
+    padding: var(--space-300);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-dialog);
+  }
+
+  .study-sheet[open] {
+    display: grid;
+    justify-items: start;
+    gap: var(--space-150);
+  }
+
+  .study-sheet::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+
+  .module-tasks__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  .module-tasks__meta {
+    color: var(--text-meta-aa);
+  }
+
+  .module-tasks__own {
+    margin-inline-start: auto;
+  }
+
+  .module-tasks__own[open] {
+    flex-basis: 100%;
+    text-align: end;
+  }
+
+  .module-tasks__own summary {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-100);
+    padding: var(--space-100) var(--space-150);
+    border-radius: var(--radius-round);
+    background: var(--bg-soft);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .module-tasks__own summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .module-tasks__own summary:hover {
+    box-shadow: var(--hover-border);
+  }
+
+  .module-tasks__own summary:focus-visible {
+    box-shadow: none;
+  }
+
+  .module-tasks__own form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-100);
+    padding-block: var(--space-100);
+  }
+
+  .module-tasks__own input {
+    flex: 1;
+    min-inline-size: 10rem;
+    padding: var(--space-100) var(--space-150);
+    border: 0.0625rem solid var(--line-strong);
+    border-radius: var(--radius-default);
+    background: var(--bg-card);
+  }
+
+  .module-task {
+    --task-color: var(--text-secondary);
+    --task-soft: var(--bg-soft);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-100) var(--space-200);
+    padding-block: var(--space-100);
+    transition:
+      opacity 0.35s ease,
+      translate 0.35s ease;
+  }
+
+  @starting-style {
+    .module-task {
+      opacity: 0;
+      translate: -1rem 0;
+    }
+  }
+
+  .module-task[data-kind='overdue'] {
+    --task-color: var(--status-overdue);
+    --task-soft: var(--status-overdue-soft);
+  }
+
+  .module-task[data-kind='deadline'] {
+    --task-color: var(--status-deadline);
+    --task-soft: var(--status-deadline-soft);
+  }
+
+  .module-task[data-kind='done'] {
+    --task-color: var(--status-on-track);
+    --task-soft: var(--status-on-track-soft);
+  }
+
+  .module-task__date {
+    display: grid;
+    flex: none;
+    place-content: center;
+    justify-items: center;
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+    padding: var(--space-050);
+    border-radius: var(--radius-medium);
+    background: var(--task-soft);
+    color: var(--task-color);
+  }
+
+  .module-task__info {
+    flex: 1 1 10rem;
+    min-inline-size: 0;
+  }
+
+  .module-task[data-kind='done'] .module-task__title {
+    color: var(--text-meta-aa);
+    text-decoration: line-through;
+  }
+
+  .module-task__due {
+    color: var(--task-color);
+  }
+}
