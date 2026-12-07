@@ -58,6 +58,8 @@
 
   /* Period of the statistics page, as in the design next to the timer. */
   .app__range {
+    /* As wide as the chosen period, not as the longest option. */
+    field-sizing: content;
     block-size: 2.75rem;
     border: 0;
     border-radius: var(--radius-round);

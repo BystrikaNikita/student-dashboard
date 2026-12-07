@@ -1,4 +1,3 @@
-import DayChart from '../components/DayChart'
 import Icon from '../components/Icon'
 import WeekChart from '../components/WeekChart'
 import {
@@ -27,7 +26,21 @@ export default function StatisticsPage({ rangeId }) {
   // the current week is not finished yet, so it does not count for "done"
   const averageDone = formatHours(average(averaged.slice(0, -1), 'done'))
   const averagePlanned = formatHours(average(averaged, 'planned'))
-  const days = periods[0].points.map((p) => ({ ...p, day: p.label }))
+  // Seven days or seven weeks: the chart reuses the same seven bars.
+  const slots = isWeek
+    ? periods[0].points.map((p) => ({
+        ...p,
+        shown: true,
+        current: p.label === periods[0].current,
+      }))
+    : studyWeeks.map((w) => ({
+        label: `Wk ${w.week}`,
+        name: `Week ${w.week}`,
+        planned: w.planned,
+        done: w.done,
+        shown: weeks.includes(w),
+        current: w === current,
+      }))
   const behind = keyFigures.modulesTotal - keyFigures.modulesOnTrack
 
   const figures = [
@@ -90,15 +103,11 @@ export default function StatisticsPage({ rangeId }) {
               </li>
             </ul>
           </div>
-          {isWeek ? (
-            <DayChart days={days} today={periods[0].current} />
-          ) : (
-            <WeekChart
-              weeks={weeks}
-              allWeeks={studyWeeks}
-              currentWeek={current.week}
-            />
-          )}
+          <WeekChart
+            slots={slots}
+            caption={`Studietijd per ${isWeek ? 'dag, deze week' : 'week'}`}
+            unit={isWeek ? 'Dag' : 'Week'}
+          />
         </section>
 
         <section className="insight" aria-labelledby="insight-title">
