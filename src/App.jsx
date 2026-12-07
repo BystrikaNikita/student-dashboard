@@ -1,5 +1,7 @@
+import NextTasks from './components/NextTasks'
 import Sidebar from './components/Sidebar'
 import ThemeToggle from './components/ThemeToggle'
+import Timer from './components/Timer'
 import YearCard from './components/YearCard'
 import { activeTimer, years, navigation } from './data/modules'
 import { useRoute } from './hooks/useRoute'
@@ -41,6 +43,7 @@ function App() {
   return (
     <div className="app">
       <Sidebar items={navigation} active={active} />
+      <NextTasks timer={timer} />
 
       <div className="app__content">
         <header className="app__topbar">
@@ -51,6 +54,7 @@ function App() {
             </div>
           </div>
           <div className="app__top-actions">
+            <Timer timer={timer} />
             <ThemeToggle />
           </div>
         </header>
