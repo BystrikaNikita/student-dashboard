@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { slugify } from '../utils/format'
 import Icon from './Icon'
+import IconButton from './IconButton'
+import ModuleCard from './ModuleCard'
 import './Search.css'
 
 const GROUPS = [
@@ -160,6 +161,13 @@ export default function Search({ index, recent, quickLinks, modules }) {
             onKeyDown={onInputKey}
           />
           <kbd className="key type-small-medium">esc</kbd>
+          <IconButton
+            variant="soft"
+            icon="close"
+            label="Zoeken sluiten"
+            commandfor={dialogId}
+            command="close"
+          />
         </div>
 
         <div className="search-dialog__content">
@@ -289,30 +297,14 @@ export default function Search({ index, recent, quickLinks, modules }) {
                 >
                   Mijn modules
                 </h2>
-                <ul className="mini-cards">
+                {/* Same card as on the overview; following its link closes. */}
+                <ul
+                  className="search-modules"
+                  onClick={(e) => e.target.closest('a') && close()}
+                >
                   {modules.map((m) => (
-                    <li key={m.name}>
-                      <a
-                        className={`mini-card mini-card--${m.status}`}
-                        href={`/modules/${slugify(m.name)}`}
-                        onClick={close}
-                      >
-                        <span className="mini-card__header">
-                          <span className="type-body-strong">{m.name}</span>
-                          <span className="type-small-medium mini-card__credits">
-                            {m.credits} sp
-                          </span>
-                        </span>
-                        <progress
-                          value={m.percent}
-                          max="100"
-                          aria-label={`Voortgang ${m.name}`}
-                        />
-                        <span className="mini-card__status type-small-medium">
-                          {m.status === 'behind' ? 'Loopt achter' : 'Op schema'}
-                          <span>{m.percent}%</span>
-                        </span>
-                      </a>
+                    <li key={m.module}>
+                      <ModuleCard {...m} compact />
                     </li>
                   ))}
                 </ul>

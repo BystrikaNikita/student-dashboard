@@ -156,11 +156,28 @@
     margin-inline-start: auto;
   }
 
+  /* The close button replaces the esc hint on mobile. Same 44×44 as the top
+     bar buttons. */
+  .search-dialog__input .icon-button {
+    display: none;
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
   /* Mobile has no keyboard: hide the key hints. */
   @media (max-width: 48rem) {
     .search-dialog .key,
     .search-dialog__footer {
       display: none;
+    }
+
+    .search-dialog__input {
+      padding: var(--space-150) var(--space-150) var(--space-150)
+        var(--space-200);
+    }
+
+    .search-dialog__input .icon-button {
+      display: inline-grid;
     }
   }
 
@@ -262,7 +279,7 @@
   }
 
   .tiles,
-  .mini-cards {
+  .search-modules {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr));
     gap: var(--space-150);
@@ -309,84 +326,7 @@
     gap: var(--space-025);
   }
 
-  .mini-card {
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-    block-size: 100%;
-    padding: var(--space-200);
-    border-radius: var(--radius-large);
-    background: var(--bg-soft);
-    transition: box-shadow 0.15s ease;
-  }
-
-  .mini-card:hover {
-    box-shadow: var(--hover-border);
-  }
-
-  .mini-card__header {
-    display: flex;
-    align-items: center;
-    gap: var(--space-100);
-  }
-
-  .mini-card__header > :first-child {
-    flex: 1;
-    min-inline-size: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .mini-card__credits {
-    padding: var(--space-025) var(--space-100);
-    border-radius: var(--radius-round);
-    background: var(--bg-card);
-    color: var(--text-secondary);
-  }
-
-  .mini-card progress {
-    appearance: none;
-    block-size: 0.375rem;
-    border: 0;
-    border-radius: var(--radius-round);
-    overflow: hidden;
-    background: var(--line);
-  }
-
-  .mini-card progress::-webkit-progress-bar {
-    background: var(--line);
-  }
-
-  .mini-card progress::-webkit-progress-value {
-    border-radius: var(--radius-round);
-    background: var(--status-on-track);
-  }
-
-  .mini-card progress::-moz-progress-bar {
-    border-radius: var(--radius-round);
-    background: var(--status-on-track);
-  }
-
-  .mini-card--behind progress::-webkit-progress-value {
-    background: var(--status-overdue);
-  }
-
-  .mini-card--behind progress::-moz-progress-bar {
-    background: var(--status-overdue);
-  }
-
-  .mini-card__status {
-    display: flex;
-    justify-content: space-between;
-    color: var(--status-on-track);
-  }
-
-  .mini-card--behind .mini-card__status {
-    color: var(--status-overdue);
-  }
-
-  .mini-card__status > span {
-    color: var(--text-secondary);
+  .search-modules > li {
+    display: grid;
   }
 }

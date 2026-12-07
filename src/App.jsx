@@ -10,13 +10,13 @@ import Timer from './components/Timer'
 import YearCard from './components/YearCard'
 import { moduleDetails } from './data/moduleDetails'
 import { activeTimer, years, navigation } from './data/modules'
+import { dashboardModules } from './data/dashboard'
 import {
   user,
   notifications,
   recentSearches,
   quickLinks,
   searchIndex,
-  searchModules,
 } from './data/topbar'
 import { studyBlocks, unplannedTasks } from './data/calendar'
 import { ranges, studyWeeks } from './data/statistics'
@@ -137,7 +137,7 @@ function App() {
               index={searchIndex}
               recent={recentSearches}
               quickLinks={quickLinks}
-              modules={searchModules}
+              modules={dashboardModules.slice(0, 3)}
             />
             <ThemeToggle />
             <Notifications items={notifications} />
