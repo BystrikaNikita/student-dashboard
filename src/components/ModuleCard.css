@@ -44,6 +44,11 @@
     z-index: 1;
   }
 
+  
+  .module-card .icon-button--soft:not(:active) {
+    background: var(--bg-card);
+  }
+
   .module-card__title {
     display: grid;
     gap: var(--space-025);
