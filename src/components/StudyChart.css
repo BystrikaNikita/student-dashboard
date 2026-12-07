@@ -1,0 +1,134 @@
+@layer components {
+  .study-time__select {
+    padding: var(--space-100) var(--space-150);
+    border: 0;
+    border-radius: var(--radius-round);
+    background: var(--bg-soft);
+    cursor: pointer;
+  }
+
+  .study-time__figure {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-100);
+    color: var(--text-secondary);
+  }
+
+  .study-time__figure strong {
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chart {
+    inline-size: 100%;
+    block-size: 5rem;
+    overflow: visible;
+  }
+
+  .chart__slot rect {
+    transition:
+      x 0.5s ease,
+      y 0.5s ease,
+      width 0.5s ease,
+      height 0.5s ease,
+      fill 0.15s ease;
+  }
+
+  /* An outline on <g> is a hard rectangle, so the slot draws a rounded ring
+     itself. The transparent outline stays visible in forced-colors mode. */
+  .chart__slot:focus-visible {
+    outline: var(--focus-ring) solid transparent;
+  }
+
+  /* Some browsers (Safari) put their own ring on a focused SVG element after a
+     mouse click too. Keyboard focus keeps the ring below. */
+  .chart__slot:focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  .chart__slot:focus-visible .chart__hit {
+    stroke: var(--primary);
+    stroke-width: var(--focus-ring);
+    rx: 0.75rem;
+  }
+
+  .chart__hit {
+    fill: transparent;
+  }
+
+  .chart__planned {
+    fill: var(--primary-soft);
+    stroke: var(--primary);
+    stroke-width: 1.5;
+    stroke-dasharray: 2 2; /* of pathLength 100: 25 whole pairs */
+    rx: 0.5rem;
+  }
+
+  .chart__done {
+    fill: var(--chart-done);
+    rx: 0.25rem;
+  }
+
+  .chart__slot:is([data-selected], :focus-visible) .chart__done {
+    fill: var(--primary-hover);
+  }
+
+  .chart__zero {
+    fill: var(--line);
+    height: 0.25rem;
+    rx: 0.125rem;
+  }
+
+  .chart text {
+    fill: var(--text-meta-aa);
+    font-size: var(--type-small-size);
+    text-anchor: middle;
+  }
+
+  .chart__slot[data-current] text {
+    fill: var(--text-primary);
+    font-weight: 600;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-200);
+    color: var(--text-secondary);
+  }
+
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  .legend li::before {
+    content: '';
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: var(--radius-round);
+    background: var(--legend-color, var(--primary));
+  }
+
+  .legend [data-kind='planned']::before {
+    background: var(--primary-soft);
+    border: 0.09375rem dashed var(--primary);
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+  }
+
+  .legend [data-kind='today'] {
+    --legend-color: var(--text-primary);
+  }
+  .legend [data-kind='overdue'] {
+    --legend-color: var(--status-overdue);
+  }
+  .legend [data-kind='deadline'] {
+    --legend-color: var(--status-deadline);
+  }
+  .legend [data-kind='resit'] {
+    --legend-color: var(--status-resit);
+  }
+}
