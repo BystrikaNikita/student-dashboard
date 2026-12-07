@@ -49,7 +49,7 @@ export default function ProfileMenu({ user, onLogout }) {
             </button>
           </li>
           <li>
-            <a className="profile__item type-body-medium" href="#/modules">
+            <a className="profile__item type-body-medium" href="/modules">
               <Icon name="modules" size={20} />
               Mijn studieplan
             </a>

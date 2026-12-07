@@ -65,7 +65,7 @@ export default function Search({ index, recent, quickLinks, modules }) {
 
   const choose = (item) => {
     close()
-    window.location.hash = item.href
+    window.location.assign(item.href)
   }
 
   // Enter in the input opens the highlighted result.
@@ -294,7 +294,7 @@ export default function Search({ index, recent, quickLinks, modules }) {
                     <li key={m.name}>
                       <a
                         className={`mini-card mini-card--${m.status}`}
-                        href={`#/modules/${slugify(m.name)}`}
+                        href={`/modules/${slugify(m.name)}`}
                         onClick={close}
                       >
                         <span className="mini-card__header">

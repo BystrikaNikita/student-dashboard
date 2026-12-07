@@ -36,7 +36,7 @@ export default function Overview({ timer }) {
             <p className="type-small modules__meta">
               30 sp dit jaar · {behind} lopen achter
             </p>
-            <a className="modules__link type-small-medium" href="#/modules">
+            <a className="modules__link type-small-medium" href="/modules">
               Alle modules <Icon name="arrow" size={16} />
             </a>
           </div>

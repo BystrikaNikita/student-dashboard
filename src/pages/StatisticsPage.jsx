@@ -89,7 +89,7 @@ export default function StatisticsPage({ rangeId }) {
             {insight.title}
           </h2>
           <p className="insight__soft">{insight.text}</p>
-          <a className="insight__action type-body-strong" href="#/calendar">
+          <a className="insight__action type-body-strong" href="/calendar">
             <Icon name="plus" size={16} />
             {insight.action}
           </a>

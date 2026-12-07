@@ -73,7 +73,7 @@ export default function Timer({ timer }) {
               <p className="type-label timer__soft">Timer · {state}</p>
               <a
                 className="timer__link type-small-medium timer__soft"
-                href={`#/modules/${slugify(module)}`}
+                href={`/modules/${slugify(module)}`}
               >
                 {module}
                 <Icon name="chevron-right" size={16} />

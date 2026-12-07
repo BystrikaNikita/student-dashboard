@@ -52,7 +52,7 @@ export default function Styleguide() {
         </div>
         <div className="sg__actions">
           <ThemeToggle />
-          <a className="sg__back type-body-strong" href="#/">
+          <a className="sg__back type-body-strong" href="/">
             Naar de app
             <Icon name="arrow" size={16} />
           </a>

@@ -11,7 +11,7 @@ export default function Sidebar({ items, active, onNavigate }) {
 
   return (
     <aside className="sidebar" data-collapsed={isCollapsed}>
-      <a className="sidebar__logo" href="#/overview" aria-label="Studieplan">
+      <a className="sidebar__logo" href="/overview" aria-label="Studieplan">
         <span className="sidebar__brand type-h2" aria-hidden="true">
           S
         </span>
@@ -24,7 +24,7 @@ export default function Sidebar({ items, active, onNavigate }) {
             <li key={item.id}>
               <a
                 className="sidebar__item type-body-medium"
-                href={`#/${item.id}`}
+                href={`/${item.id}`}
                 aria-current={item.id === active ? 'page' : undefined}
                 title={isCollapsed ? item.label : undefined}
                 onClick={(e) => {

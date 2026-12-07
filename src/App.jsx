@@ -82,7 +82,7 @@ function App() {
     ? {
         eyebrow: (
           <>
-            <a href="#/modules">Modules</a> / Jaar {details.year}
+            <a href="/modules">Modules</a> / Jaar {details.year}
           </>
         ),
         title: details.name,
@@ -109,7 +109,7 @@ function App() {
                 variant="soft"
                 icon="chevron-left"
                 label="Terug naar modules"
-                onClick={() => (window.location.hash = '#/modules')}
+                onClick={() => window.location.assign('/modules')}
               />
             )}
             <div className="app__header">
@@ -194,7 +194,7 @@ function App() {
 
           {active === 'statistics' && <StatisticsPage rangeId={rangeId} />}
 
-          <a className="app__link type-small-medium" href="#/styleguide">
+          <a className="app__link type-small-medium" href="/styleguide">
             Bekijk de style guide
           </a>
         </main>

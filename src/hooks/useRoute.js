@@ -1,26 +1,36 @@
 import { useEffect, useState } from 'react'
 import { withViewTransition } from '../utils/viewTransition'
 
-const read = () => window.location.hash.replace(/^#\/?/, '')
+const toRoute = (url) => new URL(url).pathname.slice(1)
 
 /**
- * Hash routing. Every page change goes through a view transition (if the browser
- * supports it and the user has not asked for reduced motion).
+ * Path routing with the Navigation API: links stay plain <a href="/calendar">.
+ * Every page change goes through a view transition (if the browser supports it
+ * and the user has not asked for reduced motion). Browsers without the API just
+ * load the page the normal way.
  */
 export function useRoute() {
-  const [route, setRoute] = useState(read)
+  const [route, setRoute] = useState(() => toRoute(window.location.href))
 
   useEffect(() => {
-    const handleHashChange = () => {
-      // In-page anchors (#colors) are not routes: let the browser scroll.
-      if (window.location.hash && !window.location.hash.startsWith('#/')) return
-      withViewTransition(() => {
-        setRoute(read())
-        window.scrollTo(0, 0)
+    const handleNavigate = (e) => {
+      // External links, in-page anchors (#colors) and reloads: browser default
+      if (!e.canIntercept || e.hashChange || e.navigationType === 'reload')
+        return
+
+      e.intercept({
+        scroll: 'manual',
+        focusReset: 'manual',
+        handler: () =>
+          withViewTransition(() => {
+            setRoute(toRoute(e.destination.url))
+            window.scrollTo(0, 0)
+          }),
       })
     }
-    window.addEventListener('hashchange', handleHashChange)
-    return () => window.removeEventListener('hashchange', handleHashChange)
+    window.navigation?.addEventListener('navigate', handleNavigate)
+    return () =>
+      window.navigation?.removeEventListener('navigate', handleNavigate)
   }, [])
 
   return route

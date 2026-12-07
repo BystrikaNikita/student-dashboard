@@ -39,7 +39,7 @@ export const searchIndex = [
     title: 'Visual Design',
     sub: 'Module · 3 sp · 50% gedaan',
     icon: 'modules',
-    href: '#/modules/visual-design',
+    href: '/modules/visual-design',
   },
   {
     kind: 'module',
@@ -47,7 +47,7 @@ export const searchIndex = [
     title: 'Data & Statistiek',
     sub: 'Module · 6 sp · 40% gedaan',
     icon: 'modules',
-    href: '#/modules/data-statistiek',
+    href: '/modules/data-statistiek',
   },
   {
     kind: 'module',
@@ -55,7 +55,7 @@ export const searchIndex = [
     title: 'Interaction Design',
     sub: 'Module · 6 sp · 60% gedaan',
     icon: 'modules',
-    href: '#/modules/interaction-design',
+    href: '/modules/interaction-design',
   },
   {
     kind: 'task',
@@ -65,7 +65,7 @@ export const searchIndex = [
     meta: '3 dagen te laat',
     metaTone: 'overdue',
     icon: 'assignment',
-    href: '#/modules/visual-design',
+    href: '/modules/visual-design',
   },
   {
     kind: 'task',
@@ -74,7 +74,7 @@ export const searchIndex = [
     sub: 'Data & Statistiek · ± 3u werk',
     meta: 'vr 22 jan',
     icon: 'assignment',
-    href: '#/modules/data-statistiek',
+    href: '/modules/data-statistiek',
   },
   {
     kind: 'task',
@@ -83,7 +83,7 @@ export const searchIndex = [
     sub: 'Web Development 2 · ± 4u werk',
     meta: 'vr 4 dec',
     icon: 'assignment',
-    href: '#/modules/web-development-2',
+    href: '/modules/web-development-2',
   },
   {
     kind: 'lesson',
@@ -93,7 +93,7 @@ export const searchIndex = [
     meta: 'over 25 min',
     metaTone: 'primary',
     icon: 'calendar',
-    href: '#/calendar',
+    href: '/calendar',
   },
 ]
 
@@ -106,7 +106,7 @@ export const recentSearches = [
 export const quickLinks = [
   {
     id: 'overdue',
-    href: '#/overview',
+    href: '/overview',
     title: 'Te laat',
     sub: '1 taak · Posterreeks',
     icon: 'warning',
@@ -114,7 +114,7 @@ export const quickLinks = [
   },
   {
     id: 'deadlines',
-    href: '#/calendar',
+    href: '/calendar',
     title: 'Deadlines deze week',
     sub: '3 taken · ± 6u 30m',
     icon: 'calendar',
@@ -122,7 +122,7 @@ export const quickLinks = [
   },
   {
     id: 'resits',
-    href: '#/modules/data-statistiek',
+    href: '/modules/data-statistiek',
     title: 'Herkansingen',
     sub: '1 examen · vr 22 jan',
     icon: 'resit',
