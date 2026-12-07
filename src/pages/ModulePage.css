@@ -199,12 +199,19 @@
   .module-tasks__own form {
     display: flex;
     flex-wrap: wrap;
+    align-items: end;
     gap: var(--space-100);
     padding-block: var(--space-100);
   }
 
-  .module-tasks__own input {
+  .module-tasks__own label {
+    display: grid;
     flex: 1;
+    gap: var(--space-100);
+    text-align: start;
+  }
+
+  .module-tasks__own input {
     min-inline-size: 10rem;
     padding: var(--space-100) var(--space-150);
     border: 0.0625rem solid var(--line-strong);

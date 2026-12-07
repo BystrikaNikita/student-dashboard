@@ -166,13 +166,10 @@ export default function ModulePage({
                 Eigen taak
               </summary>
               <form onSubmit={addTask}>
-                <input
-                  className="type-body"
-                  name="task"
-                  aria-label="Naam van de taak"
-                  placeholder="Naam van de taak"
-                  required
-                />
+                <label className="type-small-medium">
+                  Naam van de taak
+                  <input className="type-body" name="task" required />
+                </label>
                 <Button type="submit">Toevoegen</Button>
               </form>
             </details>

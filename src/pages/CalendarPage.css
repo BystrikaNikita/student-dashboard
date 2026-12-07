@@ -262,12 +262,18 @@
   .own-task form {
     display: flex;
     flex-wrap: wrap;
+    align-items: end;
     gap: var(--space-100);
     padding-block-start: var(--space-150);
   }
 
-  .own-task input {
+  .own-task label {
+    display: grid;
     flex: 1;
+    gap: var(--space-100);
+  }
+
+  .own-task input {
     min-inline-size: 10rem;
   }
 
