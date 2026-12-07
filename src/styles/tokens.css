@@ -1,0 +1,286 @@
+/*
+ * Design tokens — copied from Figma
+ *
+ * Layer 1  Base tokens    raw values, never used directly in components
+ * Layer 2  Design tokens  semantic names that reference a base token
+ *                        (light / dark via light-dark(), follows the OS)
+ * Layer 3  Size tokens    same name, different value per device (desktop / mobile)
+ *
+ * Figma name → CSS: "bg/kaart" → --bg-card, "kleur/grijs/920" → --color-gray-920
+ */
+
+@layer tokens {
+  :root {
+    color-scheme: light dark;
+
+    /* ───────── 1 · Base tokens ───────── */
+
+    /* Color */
+    /* gray */
+    --color-gray-010: #fcfcfe;
+    --color-gray-020: #f9f9fd;
+    --color-gray-030: #f5f6f8;
+    --color-gray-045: #f3f2f6;
+    --color-gray-050: #f2f3f5;
+    --color-gray-090: #e6e8ec;
+    --color-gray-130: #d9d6e8;
+    --color-gray-135: #d8dae6;
+    --color-gray-180: #cdd0d6;
+    --color-gray-210: #c6c3d0;
+    --color-gray-270: #b9b6bf;
+    --color-gray-280: #b6b3bd;
+    --color-gray-350: #a3a0ac;
+    --color-gray-370: #948fb3;
+    --color-gray-440: #8d8a96;
+    --color-gray-450: #878b94;
+    --color-gray-510: #6f6b8e;
+    --color-gray-570: #666b75;
+    --color-gray-645: #555a64;
+    --color-gray-690: #4a4855;
+    --color-gray-760: #33324a;
+    --color-gray-820: #2b2b33;
+    --color-gray-860: #212127;
+    --color-gray-900: #18181d;
+    --color-gray-910: #17161a;
+    --color-gray-930: #0f0f13;
+    /* indigo */
+    --color-indigo-040: #ececfd;
+    --color-indigo-330: #6262f5;
+    --color-indigo-350: #5f5fee;
+    --color-indigo-410: #5454db;
+    --color-indigo-450: #3b3bdb;
+    --color-indigo-550: #2e2eb8;
+    --color-indigo-770: #26264f;
+    --color-indigo-790: #22224a;
+    /* blue */
+    --color-blue-680: #0369a1;
+    /* teal */
+    --color-teal-740: #0f766e;
+    /* green */
+    --color-green-080: #e3f4ec;
+    --color-green-450: #4ccb8f;
+    --color-green-710: #1a7a50;
+    --color-green-860: #15301f;
+    /* amber */
+    --color-amber-080: #fdf1d6;
+    --color-amber-380: #f2b84b;
+    --color-amber-730: #8a5a00;
+    --color-amber-850: #3a2d12;
+    /* orange */
+    --color-orange-600: #c2410c;
+    /* red */
+    --color-red-050: #fce9ea;
+    --color-red-290: #ff6b72;
+    --color-red-540: #c2272f;
+    --color-red-830: #3b1d21;
+    /* pink */
+    --color-pink-580: #be185d;
+    /* plum */
+    --color-plum-670: #86198f;
+    /* purple */
+    --color-purple-040: #f1eafe;
+    --color-purple-220: #b28eff;
+    --color-purple-470: #6d35d9;
+    --color-purple-800: #2d2244;
+    /* slate */
+    --color-slate-650: #475569;
+
+    /* Spacing (4/8 grid, space/100 = 0.5rem) */
+    --space-025: 0.125rem;
+    --space-050: 0.25rem;
+    --space-100: 0.5rem;
+    --space-150: 0.75rem;
+    --space-200: 1rem;
+    --space-250: 1.25rem;
+    --space-300: 1.5rem;
+    --space-400: 2rem;
+    --space-500: 2.5rem;
+    --space-600: 3rem;
+    --space-800: 4rem;
+
+    /* Radius */
+    --radius-small: 0.375rem;
+    --radius-default: 0.5rem;
+    --radius-medium: 0.75rem;
+    --radius-large: 1rem;
+    --radius-tile: 1.25rem;
+    --radius-panel: 1.5rem;
+    --radius-card: 1.75rem;
+    --radius-round: 62.4375rem;
+
+    /* Opacity */
+    --opacity-10: 0.1;
+    --opacity-20: 0.2;
+    --opacity-40: 0.4;
+    --opacity-60: 0.6;
+    --opacity-80: 0.8;
+
+    /* Typography */
+    --font-heading:
+      'Bricolage Grotesque Variable', 'Bricolage Grotesque', system-ui,
+      sans-serif;
+    --font-text: 'Inter Variable', Inter, system-ui, sans-serif;
+
+    --font-size-11: 0.6875rem;
+    --font-size-12: 0.75rem;
+    --font-size-14: 0.875rem;
+    --font-size-18: 1.125rem;
+    --font-size-28: 1.75rem;
+    --font-size-36: 2.25rem;
+    --font-size-56: 3.5rem;
+
+    --line-height-16: 1rem;
+    --line-height-18: 1.125rem;
+    --line-height-20: 1.25rem;
+    --line-height-24: 1.5rem;
+    --line-height-36: 2.25rem;
+    --line-height-44: 2.75rem;
+    --line-height-64: 4rem;
+
+    /* Focus: 0.125rem offset + 0.125rem ring (0.25rem in total, as in Figma) */
+    --focus-offset: 0.125rem;
+    --focus-ring: 0.125rem;
+
+    /* ───────── 2 · Design tokens (light / dark) ───────── */
+
+    /* bg */
+    --bg-page: light-dark(var(--color-gray-050), var(--color-gray-930));
+    --bg-card: light-dark(var(--color-gray-010), var(--color-gray-900));
+    --bg-soft: light-dark(var(--color-gray-030), var(--color-gray-860));
+    --bg-hero: light-dark(var(--color-gray-910), var(--color-indigo-790));
+    /* line */
+    --line: light-dark(var(--color-gray-090), var(--color-gray-820));
+    --line-strong: light-dark(var(--color-gray-180), var(--color-gray-690));
+    /* text */
+    --text-primary: light-dark(var(--color-gray-910), var(--color-gray-045));
+    --text-secondary: light-dark(var(--color-gray-645), var(--color-gray-280));
+    --text-meta: light-dark(var(--color-gray-450), var(--color-gray-440));
+    --text-on-dark: light-dark(var(--color-gray-020), var(--color-gray-020));
+    --text-on-dark-soft: light-dark(
+      var(--color-gray-270),
+      var(--color-gray-210)
+    );
+    --text-meta-aa: light-dark(var(--color-gray-570), var(--color-gray-350));
+    /* primary */
+    --primary: light-dark(var(--color-indigo-450), var(--color-indigo-350));
+    /* primary-soft */
+    --primary-soft: light-dark(
+      var(--color-indigo-040),
+      var(--color-indigo-770)
+    );
+    /* primary-hover */
+    --primary-hover: light-dark(
+      var(--color-indigo-550),
+      var(--color-indigo-410)
+    );
+    /* status */
+    --status-overdue: light-dark(var(--color-red-540), var(--color-red-290));
+    --status-overdue-soft: light-dark(
+      var(--color-red-050),
+      var(--color-red-830)
+    );
+    --status-deadline: light-dark(
+      var(--color-amber-730),
+      var(--color-amber-380)
+    );
+    --status-deadline-soft: light-dark(
+      var(--color-amber-080),
+      var(--color-amber-850)
+    );
+    --status-resit: light-dark(
+      var(--color-purple-470),
+      var(--color-purple-220)
+    );
+    --status-resit-soft: light-dark(
+      var(--color-purple-040),
+      var(--color-purple-800)
+    );
+    --status-on-track: light-dark(
+      var(--color-green-710),
+      var(--color-green-450)
+    );
+    --status-on-track-soft: light-dark(
+      var(--color-green-080),
+      var(--color-green-860)
+    );
+    /* chart */
+    --chart-planned: light-dark(var(--color-gray-130), var(--color-gray-760));
+    --chart-done: light-dark(var(--color-indigo-450), var(--color-indigo-330));
+    --chart-planned-aa: light-dark(
+      var(--color-gray-370),
+      var(--color-gray-510)
+    );
+    --chart-earned: light-dark(var(--color-green-710), var(--color-green-450));
+    /* module */
+    --module-visual-design: light-dark(
+      var(--color-pink-580),
+      var(--color-pink-580)
+    );
+    --module-data-statistics: light-dark(
+      var(--color-blue-680),
+      var(--color-blue-680)
+    );
+    --module-web-development: light-dark(
+      var(--color-teal-740),
+      var(--color-teal-740)
+    );
+    --module-interaction-design: light-dark(
+      var(--color-orange-600),
+      var(--color-orange-600)
+    );
+    --module-ux-research: light-dark(
+      var(--color-slate-650),
+      var(--color-slate-650)
+    );
+    --module-motion-design: light-dark(
+      var(--color-plum-670),
+      var(--color-plum-670)
+    );
+
+    /* Floating layers (search dialog, notifications, profile, timer) — the only shadow */
+    --shadow-floating: 0 0.5rem 1.5rem
+      light-dark(rgb(23 22 26 / 0.12), rgb(0 0 0 / 0.5));
+    --shadow-panel:
+      0 0.125rem 0.375rem light-dark(rgb(23 22 26 / 0.05), rgb(0 0 0 / 0.3)),
+      0 0.75rem 2rem -0.25rem light-dark(rgb(23 22 26 / 0.1), rgb(0 0 0 / 0.5));
+    --shadow-dialog: 0 1.5rem 4rem -0.5rem
+      light-dark(rgb(23 22 26 / 0.18), rgb(0 0 0 / 0.6));
+
+    /* Hover: primary inner border, the element does not shift */
+    --hover-border: inset 0 0 0 0.09375rem var(--primary);
+
+    /* ───────── 3 · Size tokens (desktop) ───────── */
+    --page-margin: var(--space-400);
+    --card-padding: var(--space-250);
+    --card-space: var(--space-200);
+    --section-space: var(--space-300);
+  }
+
+  /* Size tokens (mobile) */
+  @media (max-width: 48rem) {
+    :root {
+      --page-margin: var(--space-200);
+      --card-padding: var(--space-200);
+      --card-space: var(--space-150);
+      --section-space: var(--space-200);
+    }
+  }
+
+  /* Type tokens → text styles (Figma: Type/*) */
+  :root {
+    --type-timer-size: var(--font-size-56);
+    --type-timer-line-height: var(--line-height-64);
+    --type-display-size: var(--font-size-36);
+    --type-display-line-height: var(--line-height-44);
+    --type-h1-size: var(--font-size-28);
+    --type-h1-line-height: var(--line-height-36);
+    --type-h2-size: var(--font-size-18);
+    --type-h2-line-height: var(--line-height-24);
+    --type-body-size: var(--font-size-14);
+    --type-body-line-height: var(--line-height-20);
+    --type-small-size: var(--font-size-12);
+    --type-small-line-height: var(--line-height-18);
+    --type-label-size: var(--font-size-11);
+    --type-label-line-height: var(--line-height-16);
+  }
+}
