@@ -148,6 +148,14 @@
       padding-block-end: 10rem;
     }
 
+    /* Named view transition parts are drawn above everything else, so while
+       animating, the tall page covered the fixed tab bar and timer. Mobile
+       uses the default cross-fade of the whole screen instead. */
+    .app__main,
+    .app .week-container {
+      view-transition-name: none;
+    }
+
     .app__long,
     .app .search-field__text,
     .app .search-field .key {
