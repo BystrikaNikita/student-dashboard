@@ -1,9 +1,16 @@
 import NextTasks from './components/NextTasks'
+import Search from './components/Search'
 import Sidebar from './components/Sidebar'
 import ThemeToggle from './components/ThemeToggle'
 import Timer from './components/Timer'
 import YearCard from './components/YearCard'
 import { activeTimer, years, navigation } from './data/modules'
+import {
+  recentSearches,
+  quickLinks,
+  searchIndex,
+  searchModules,
+} from './data/topbar'
 import { useRoute } from './hooks/useRoute'
 import { useTimer } from './hooks/useTimer'
 import Overview from './pages/Overview'
@@ -55,6 +62,12 @@ function App() {
           </div>
           <div className="app__top-actions">
             <Timer timer={timer} />
+            <Search
+              index={searchIndex}
+              recent={recentSearches}
+              quickLinks={quickLinks}
+              modules={searchModules}
+            />
             <ThemeToggle />
           </div>
         </header>
