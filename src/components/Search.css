@@ -263,7 +263,7 @@
     gap: var(--space-100);
   }
 
-  .chip {
+  .chips .chip {
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
@@ -274,7 +274,7 @@
     transition: box-shadow 0.15s ease;
   }
 
-  .chip:hover {
+  .chips .chip:hover {
     box-shadow: var(--hover-border);
   }
 
