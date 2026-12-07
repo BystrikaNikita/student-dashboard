@@ -1,6 +1,8 @@
 @layer components {
   .cover {
-    /* Paper follows the theme; the module colour stays the same. */
+    /* The pictures look the same in both themes: every light-dark() colour
+       inside resolves to its light value. */
+    color-scheme: light;
     --cover-paper: var(--bg-card);
 
     display: grid;
@@ -8,7 +10,7 @@
     block-size: 6.5rem;
     overflow: clip;
     border-radius: 0.875rem;
-    /* color-mix: 16% module colour over bg/card (light and dark) */
+    /* color-mix: 16% module colour over bg/card */
     background: color-mix(in oklch, var(--cover-color) 16%, var(--bg-card));
   }
 

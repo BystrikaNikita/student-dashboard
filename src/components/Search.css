@@ -156,6 +156,14 @@
     margin-inline-start: auto;
   }
 
+  /* Mobile has no keyboard: hide the key hints. */
+  @media (max-width: 48rem) {
+    .search-dialog .key,
+    .search-dialog__footer {
+      display: none;
+    }
+  }
+
   /* ───────── Results ───────── */
   [role='listbox'] {
     display: grid;
