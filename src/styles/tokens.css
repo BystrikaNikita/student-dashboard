@@ -256,6 +256,15 @@
     --section-space: var(--space-300);
   }
 
+  /* Theme button: data-theme (set by useTheme / index.html) overrides the OS */
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
   /* Size tokens (mobile) */
   @media (max-width: 48rem) {
     :root {
