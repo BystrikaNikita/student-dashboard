@@ -1,6 +1,7 @@
 import Calendar from '../components/Calendar'
 import Icon from '../components/Icon'
 import ModuleCard from '../components/ModuleCard'
+import NextStep from '../components/NextStep'
 import StudyChart from '../components/StudyChart'
 import TodoList from '../components/TodoList'
 import {
@@ -9,6 +10,7 @@ import {
   periods,
   tasks,
   today,
+  nextStep,
 } from '../data/dashboard'
 import './Overview.css'
 
@@ -18,6 +20,7 @@ export default function Overview({ timer }) {
   return (
     <div className="overview">
       <div className="overview__grid">
+        <NextStep {...nextStep} onStart={timer.start} />
         <StudyChart periods={periods} />
 
         <section className="panel agenda" aria-label="Kalender en taken">
