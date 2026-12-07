@@ -1,0 +1,149 @@
+@layer components {
+  .year-card {
+    border-radius: var(--radius-card);
+    background: var(--bg-card);
+  }
+
+  /* Native expand animation: no JS, height from 0 → auto. */
+  .year-card::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.4s ease,
+      content-visibility 0.4s allow-discrete;
+  }
+
+  .year-card[open]::details-content {
+    block-size: auto;
+  }
+
+  .year-card__header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-300);
+    padding: var(--space-250) var(--space-300);
+    list-style: none;
+    cursor: pointer;
+    border-radius: var(--radius-card);
+  }
+
+  /* The summary spans the whole card, so the ring sits exactly on its edge. */
+  .year-card__header:focus-visible {
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+
+  .year-card__header::-webkit-details-marker {
+    display: none;
+  }
+
+  .year-card__label {
+    flex: 0 0 15rem;
+    display: grid;
+    gap: var(--space-050);
+  }
+
+  .year-card__meta,
+  .year-card__credits {
+    color: var(--text-meta-aa);
+  }
+
+  .year-card__progress {
+    flex: 1;
+    min-inline-size: 0;
+    display: grid;
+    gap: var(--space-100);
+  }
+
+  .year-card__credits {
+    text-align: end;
+  }
+
+  .year-card__bar {
+    display: flex;
+    gap: var(--space-050);
+    block-size: 0.5rem;
+  }
+
+  .year-card__bar > span {
+    flex-basis: 0;
+    min-inline-size: 0;
+    border-radius: var(--radius-round);
+    transition: flex-grow 0.6s ease;
+  }
+
+  .year-card__bar > [data-kind='earned'] {
+    background: var(--chart-earned);
+  }
+  .year-card__bar > [data-kind='active'] {
+    background: var(--primary);
+  }
+  .year-card__bar > [data-kind='open'] {
+    background: var(--line);
+  }
+
+  .year-card__button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    inline-size: 2.25rem;
+    block-size: 2.25rem;
+    border-radius: var(--radius-round);
+    background: var(--bg-soft);
+    color: var(--text-primary);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+
+  .year-card__header:hover .year-card__button {
+    background: var(--primary);
+    color: var(--text-on-dark);
+  }
+
+  .year-card__button svg {
+    transition: rotate 0.3s ease;
+  }
+
+  .year-card[open] .year-card__button svg {
+    rotate: 180deg;
+  }
+
+  /* Cards keep one width; whatever does not fit wraps to the next row. */
+  .year-card__grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-200);
+    padding: 0 var(--space-300) var(--space-250);
+  }
+
+  .year-card__grid > * {
+    flex: 0 0 min(100%, var(--module-card-width));
+    min-inline-size: 0;
+  }
+
+  /* Mobile: header stacks, bar below the title */
+  @media (max-width: 48rem) {
+    .year-card__header,
+    .year-card__grid {
+      padding-inline: var(--card-padding);
+    }
+
+    .year-card__header {
+      flex-wrap: wrap;
+      gap: var(--space-150);
+    }
+
+    .year-card__grid > * {
+      flex-basis: 100%;
+    }
+
+    .year-card__label {
+      flex: 1 1 0;
+    }
+
+    .year-card__progress {
+      order: 3;
+      flex-basis: 100%;
+    }
+  }
+}

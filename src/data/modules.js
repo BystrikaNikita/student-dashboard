@@ -44,21 +44,17 @@ export const years = [
         task: { title: 'Herkansing examen', date: 'vr 22 jan' },
       },
     ],
-    completed: {
-      count: 9,
-      credits: 51,
-      names: [
-        'Design Basics',
-        'UX Foundations',
-        'Web Development 1',
-        'Typografie',
-        'Kleurleer',
-        'Interaction Basics',
-        'Frontend Basics',
-        'Onderzoeksmethoden',
-        'Motion Basics',
-      ],
-    },
+    completed: [
+      { name: 'Design Basics', credits: 6, grade: 16 },
+      { name: 'UX Foundations', credits: 6, grade: 15 },
+      { name: 'Web Development 1', credits: 6, grade: 14 },
+      { name: 'Typografie', credits: 6, grade: 17 },
+      { name: 'Fotografie', credits: 6, grade: 13 },
+      { name: 'Programmeren 1', credits: 6, grade: 12 },
+      { name: 'Digitale media', credits: 6, grade: 15 },
+      { name: 'Communicatie', credits: 6, grade: 14 },
+      { name: 'Projectweek', credits: 3, grade: 16 },
+    ],
   },
   {
     year: 2,
@@ -100,10 +96,10 @@ export const years = [
         task: { title: 'Storyboard', date: 'do 17 dec' },
       },
     ],
-    completed: {
-      count: 3,
-      credits: 18,
-      names: ['Frontend Basics 2', 'Design Systems', 'Toegankelijkheid'],
-    },
+    completed: [
+      { name: 'Frontend Basics 2', credits: 6, grade: 15 },
+      { name: 'Design Systems', credits: 6, grade: 16 },
+      { name: 'Toegankelijkheid', credits: 6, grade: 14 },
+    ],
   },
 ]
