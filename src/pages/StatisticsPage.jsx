@@ -116,41 +116,70 @@ export default function StatisticsPage({ rangeId }) {
 
       <div className="statistics__row">
         <section className="panel module-time">
-          <table>
+          <table role="table">
             <caption>
               <span className="type-h2">Tijd per module</span>{' '}
               <span className="type-small module-time__meta">
                 norm = sp × {HOURS_PER_CREDIT}u
               </span>
             </caption>
-            <thead className="type-label">
-              <tr>
-                <th scope="col">Module</th>
-                <th scope="col" className="module-time__extra">
+            <thead className="type-label" role="rowgroup">
+              <tr role="row">
+                <th role="columnheader" scope="col">
+                  Module
+                </th>
+                <th
+                  role="columnheader"
+                  scope="col"
+                  className="module-time__extra"
+                >
                   sp
                 </th>
-                <th scope="col">Gestudeerd</th>
-                <th scope="col">Van de norm</th>
-                <th scope="col" className="module-time__extra">
+                <th role="columnheader" scope="col">
+                  Gestudeerd
+                </th>
+                <th role="columnheader" scope="col">
+                  Van de norm
+                </th>
+                <th
+                  role="columnheader"
+                  scope="col"
+                  className="module-time__extra"
+                >
                   Nog nodig
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody role="rowgroup">
               {moduleTime.map((m) => {
                 const norm = m.credits * HOURS_PER_CREDIT
                 const percent = Math.round((m.hours / norm) * 100)
                 return (
-                  <tr key={m.name} data-behind={m.behind || undefined}>
-                    <th scope="row">{m.name}</th>
-                    <td className="module-time__extra">{m.credits}</td>
-                    <td>{m.hours}u</td>
-                    <td>
+                  <tr
+                    key={m.name}
+                    role="row"
+                    data-behind={m.behind || undefined}
+                  >
+                    <th
+                      role="rowheader"
+                      scope="row"
+                      className="type-body-strong"
+                    >
+                      {m.name}
+                    </th>
+                    <td role="cell" className="module-time__extra">
+                      {m.credits}
+                    </td>
+                    <td role="cell" className="module-time__hours">
+                      {m.hours}u
+                    </td>
+                    <td role="cell">
                       <span className="module-time__norm">
                         <span className="module-time__bar" aria-hidden="true">
                           <span style={{ inlineSize: `${percent}%` }} />
                         </span>
-                        <span className="type-small-medium">
+                        <span className="module-time__percent type-small-medium">
+                          {m.behind && <Icon name="warning" size={16} />}
                           {percent}%
                           {m.behind && (
                             <span className="visually-hidden">
@@ -160,7 +189,9 @@ export default function StatisticsPage({ rangeId }) {
                         </span>
                       </span>
                     </td>
-                    <td className="module-time__extra">± {norm - m.hours}u</td>
+                    <td role="cell" className="module-time__extra">
+                      ± {norm - m.hours}u
+                    </td>
                   </tr>
                 )
               })}
