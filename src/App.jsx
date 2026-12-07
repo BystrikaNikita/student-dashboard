@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import NextTasks from './components/NextTasks'
 import Notifications from './components/Notifications'
 import ProfileMenu from './components/ProfileMenu'
@@ -49,6 +49,13 @@ const HEADINGS = {
   statistics: { title: 'Statistiek' },
 }
 
+const PAGE_TITLES = {
+  overview: 'Overzicht',
+  modules: 'Modules',
+  calendar: 'Kalender',
+  statistics: 'Statistiek',
+}
+
 function App() {
   const route = useRoute()
   const timer = useTimer(activeTimer)
@@ -57,6 +64,14 @@ function App() {
   const [rangeId, setRangeId] = useState(ranges[0].id)
   const [blocks, setBlocks] = useState(studyBlocks)
   const [unplanned, setUnplanned] = useState(unplannedTasks)
+
+  // Every page gets its own tab title (WCAG 2.4.2)
+  useEffect(() => {
+    const [page, slug] = route.split('/')
+    const name =
+      moduleDetails[slug]?.name ?? PAGE_TITLES[page] ?? PAGE_TITLES.overview
+    document.title = `${name} · Studieplan`
+  }, [route])
 
   if (route === 'styleguide') return <Styleguide />
 
