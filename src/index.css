@@ -1,0 +1,9 @@
+/*
+ * Cascade layers (new CSS feature): the order below decides who wins,
+ * regardless of specificity. Later layers override earlier ones.
+ *   reset → tokens → base → components
+ */
+@layer reset, tokens, base, components;
+
+@import './styles/tokens.css';
+@import './styles/base.css';

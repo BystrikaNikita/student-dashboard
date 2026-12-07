@@ -1,0 +1,145 @@
+@layer components {
+  .module-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-150);
+    padding: var(--space-200);
+    border-radius: var(--radius-tile);
+    background: var(--bg-soft);
+    transition: translate 0.2s ease;
+  }
+
+  /* Hover predicts the click: primary frame (inset, so no layout shift). */
+  .module-card:hover {
+    outline: var(--focus-ring) solid var(--primary);
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+
+  .module-card:hover .cover__illustration,
+  .module-card:has(.module-card__link:focus-visible) .cover__illustration {
+    scale: 1.12;
+  }
+
+  /* The link itself shows no ring; the whole card gets it via :has(). */
+  .module-card__link:focus-visible {
+    outline: none;
+  }
+
+  .module-card:has(.module-card__link:focus-visible) {
+    outline: var(--focus-ring) solid var(--primary);
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+
+  /* Stretched link: the ::after covers the whole card. */
+  .module-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  .module-card .icon-button {
+    position: relative; /* above the stretched link */
+    z-index: 1;
+  }
+
+  .module-card__title {
+    display: grid;
+    gap: var(--space-025);
+  }
+
+  .module-card__title h3 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .module-card__type {
+    color: var(--text-meta-aa);
+  }
+
+  /* Progress */
+  .module-card__progress {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  .module-card progress {
+    flex: 1;
+    appearance: none;
+    block-size: 0.375rem;
+    border: 0;
+    border-radius: var(--radius-round);
+    overflow: hidden;
+    background: var(--line);
+  }
+
+  .module-card progress::-webkit-progress-bar {
+    background: var(--line);
+  }
+
+  .module-card progress::-webkit-progress-value {
+    background: var(--text-secondary);
+    border-radius: var(--radius-round);
+  }
+
+  .module-card progress::-moz-progress-bar {
+    background: var(--text-secondary);
+    border-radius: var(--radius-round);
+  }
+
+  .module-card__percent {
+    position: relative; /* above the stretched link, so the tooltip works */
+    display: flex;
+    align-items: center;
+    gap: var(--space-050);
+  }
+
+  .module-card--behind .module-card__percent svg {
+    color: var(--status-overdue);
+  }
+
+  .module-card--almost-done .module-card__percent {
+    color: var(--status-on-track);
+  }
+
+  .module-card__divider {
+    block-size: 0.0625rem;
+    border: 0;
+    background: var(--line);
+  }
+
+  /* Next task */
+  .module-card__task {
+    display: flex;
+    align-items: center;
+    gap: var(--space-150);
+  }
+
+  .module-card__task-text {
+    flex: 1;
+    min-inline-size: 0;
+    display: grid;
+    gap: var(--space-025);
+  }
+
+  .module-card__task-text > p:nth-child(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .module-card__label {
+    color: var(--text-meta-aa);
+  }
+
+  .module-card__date {
+    color: var(--text-secondary);
+  }
+
+  .module-card__date--overdue {
+    color: var(--status-overdue);
+  }
+}

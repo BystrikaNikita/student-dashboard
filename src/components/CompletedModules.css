@@ -1,0 +1,148 @@
+@layer components {
+  .completed {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+    padding: var(--space-200);
+    border-radius: var(--radius-tile);
+    background: var(--bg-soft);
+  }
+
+  /*
+   * Closed, the card is as wide as a module card. Open, it keeps its place and
+   * grows to the end of the row.
+   */
+  .completed:has([open]) {
+    flex-grow: 1;
+  }
+
+  /*
+   * Many modules need room for at least two cards. If the rest of the row is
+   * smaller than that, the card wraps and takes a full row.
+   */
+  .completed[data-size='many']:has([open]) {
+    flex-basis: min(100%, 2 * var(--module-card-width) + var(--space-200));
+  }
+
+  /* An open card may grow taller; the module cards keep their own height. */
+  .year-card__grid:has(.completed__toggle[open]) > :not(.completed) {
+    align-self: start;
+  }
+
+  .completed__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: var(--space-100);
+  }
+
+  .completed__header h3::before {
+    content: '';
+    display: inline-block;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    margin-inline-end: var(--space-100);
+    border-radius: var(--radius-round);
+    background: var(--status-on-track);
+  }
+
+  .completed__total {
+    color: var(--text-secondary);
+  }
+
+  .completed__grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    grid-auto-rows: minmax(5.5rem, auto);
+    align-content: start;
+    gap: var(--space-200);
+  }
+
+  .completed:not(:has([open])) li:nth-child(n + 3) {
+    display: none;
+  }
+
+  /* Tiles that appear fade in. */
+  .completed__grid li {
+    display: grid;
+    transition:
+      opacity 0.3s ease,
+      translate 0.3s ease;
+
+    @starting-style {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  .completed__tile {
+    display: flex;
+    align-items: center;
+    gap: var(--space-150);
+    padding: var(--space-150);
+    border-radius: var(--radius-tile);
+    background: var(--bg-card);
+  }
+
+  /* Inset frame, same as the module cards. */
+  .completed__tile:is(:hover, :focus-visible) {
+    border-radius: var(--radius-tile);
+    outline: var(--focus-ring) solid var(--primary);
+    outline-offset: calc(-1 * var(--focus-ring));
+  }
+
+  .completed__check {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-radius: var(--radius-round);
+    background: var(--status-on-track-soft);
+    color: var(--status-on-track);
+  }
+
+  .completed__name,
+  .completed__meta {
+    display: block;
+  }
+
+  .completed__meta {
+    color: var(--text-secondary);
+  }
+
+  .completed__passed {
+    color: var(--status-on-track);
+  }
+
+  .completed__toggle {
+    align-self: end;
+  }
+
+  .completed__toggle summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+    list-style: none;
+    cursor: pointer;
+    color: var(--primary);
+  }
+
+  .completed__toggle summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .completed__toggle summary svg {
+    transition: rotate 0.25s ease;
+  }
+
+  .completed__toggle[open] svg {
+    rotate: 180deg;
+  }
+
+  .completed__toggle:not([open]) .completed__less,
+  .completed__toggle[open] .completed__more {
+    display: none;
+  }
+}

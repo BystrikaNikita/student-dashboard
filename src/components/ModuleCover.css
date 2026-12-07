@@ -1,0 +1,25 @@
+@layer components {
+  .cover {
+    /* Paper follows the theme; the module colour stays the same. */
+    --cover-paper: var(--bg-card);
+
+    display: grid;
+    place-items: center;
+    block-size: 6.5rem;
+    overflow: clip;
+    border-radius: 0.875rem;
+    /* color-mix: 16% module colour over bg/card (light and dark) */
+    background: color-mix(in oklch, var(--cover-color) 16%, var(--bg-card));
+  }
+
+  .cover__illustration {
+    inline-size: 7.5rem;
+    block-size: 5rem;
+    transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .cover__illustration > * {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+}
