@@ -10,7 +10,7 @@
     block-size: 2.75rem;
     border-radius: var(--radius-round);
     background: var(--bg-card);
-    color: var(--primary);
+    color: var(--primary-text);
     transition:
       background-color 0.15s ease,
       color 0.15s ease,
@@ -23,7 +23,7 @@
 
   .profile__button:has(+ :popover-open) {
     background: var(--primary-soft);
-    color: var(--primary);
+    color: var(--primary-text);
   }
 
   .profile__panel {
@@ -45,7 +45,7 @@
     block-size: 3.5rem;
     border-radius: var(--radius-round);
     background: var(--primary-soft);
-    color: var(--primary);
+    color: var(--primary-text);
   }
 
   .profile__program {

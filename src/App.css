@@ -79,7 +79,7 @@
 
   .app__link {
     justify-self: start;
-    color: var(--primary);
+    color: var(--primary-text);
   }
 
   .app__link:hover {

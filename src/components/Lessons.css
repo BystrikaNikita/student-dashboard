@@ -209,7 +209,7 @@
   }
 
   .lesson__material {
-    color: var(--primary);
+    color: var(--primary-text);
   }
 
   .lesson__material:hover {
@@ -246,7 +246,7 @@
     align-self: flex-start;
     gap: var(--space-050);
     border-radius: var(--radius-small);
-    color: var(--primary);
+    color: var(--primary-text);
     cursor: pointer;
   }
 

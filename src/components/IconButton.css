@@ -40,7 +40,7 @@
   /* Pressed: soft primary fill, same as other active states. */
   .icon-button--soft:active {
     background: var(--primary-soft);
-    color: var(--primary);
+    color: var(--primary-text);
   }
 
   /* One border at a time: the focus ring replaces the hover border. */
