@@ -1,7 +1,11 @@
 import Button from '../components/Button'
 import Icon from '../components/Icon'
 import IconButton from '../components/IconButton'
+import ModuleCard from '../components/ModuleCard'
+import Sidebar from '../components/Sidebar'
 import ThemeToggle from '../components/ThemeToggle'
+import YearCard from '../components/YearCard'
+import { years, navigation } from '../data/modules'
 import {
   iconNames,
   colorFamilies,
@@ -18,6 +22,8 @@ const SECTIONS = [
   ['spacing', 'Ruimte & radius'],
   ['icons', 'Iconen'],
   ['buttons', 'Knoppen'],
+  ['cards', 'Kaarten'],
+  ['navigation', 'Navigatie'],
 ]
 
 function Swatch({ variable }) {
@@ -247,6 +253,45 @@ export default function Styleguide() {
             <h3 className="type-body-strong">Thema-knop</h3>
             <div className="sg__row">
               <ThemeToggle />
+            </div>
+          </section>
+
+          {/* ───────── Cards ───────── */}
+          <section className="sg__section" id="cards" aria-labelledby="h-cards">
+            <h2 className="type-h2" id="h-cards">
+              Kaarten
+            </h2>
+
+            <h3 className="type-body-strong">
+              Modulekaart — alle omslagen en statussen
+            </h3>
+            <div className="card-grid">
+              {[...years[0].modules, ...years[1].modules].map((m) => (
+                <ModuleCard key={m.name} {...m} />
+              ))}
+            </div>
+
+            <h3 className="type-body-strong">Jaarkaart (in-/uitklappen)</h3>
+            <div className="sg__stack">
+              <YearCard {...years[0]} defaultOpen />
+              <YearCard {...years[1]} />
+            </div>
+          </section>
+
+          {/* ───────── Navigation ───────── */}
+          <section
+            className="sg__section"
+            id="navigation"
+            aria-labelledby="h-navigation"
+          >
+            <h2 className="type-h2" id="h-navigation">
+              Navigatie
+            </h2>
+            <p className="type-small sg__note">
+              Zijbalk: beweeg over de rechterrand voor de in-/uitklapknop.
+            </p>
+            <div className="sg__sidebar">
+              <Sidebar items={navigation} active="overview" />
             </div>
           </section>
         </main>
