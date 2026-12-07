@@ -73,23 +73,6 @@
     box-shadow: none;
   }
 
-  /* Period of the statistics page, as in the design next to the timer. */
-  .app__range {
-    block-size: 2.75rem;
-    border: 0;
-    border-radius: var(--radius-round);
-    background-color: var(--bg-card);
-    cursor: pointer;
-  }
-
-  .app__range:hover {
-    box-shadow: var(--hover-border);
-  }
-
-  .app__range:focus-visible {
-    box-shadow: none;
-  }
-
   .app__eyebrow {
     color: var(--text-meta-aa);
   }
