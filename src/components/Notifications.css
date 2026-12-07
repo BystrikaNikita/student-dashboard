@@ -148,6 +148,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--space-050);
+    inline-size: 100%;
     padding: var(--space-150) var(--space-250);
     color: var(--primary-text);
   }

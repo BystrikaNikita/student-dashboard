@@ -198,6 +198,10 @@ function App() {
             Bekijk de style guide
           </a>
         </main>
+
+        <p id="no-page" popover="auto" className="demo-notice type-body">
+          Dit is een demo: deze pagina bestaat niet.
+        </p>
       </div>
     </div>
   )

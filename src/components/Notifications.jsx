@@ -95,13 +95,14 @@ export default function Notifications({ items: initialItems }) {
         </ul>
 
         <hr />
-        <a
+        <button
+          type="button"
           className="notifications__footer type-small-medium"
-          href="#notifications"
+          popoverTarget="no-page"
         >
           Alle meldingen bekijken
           <Icon name="arrow" size={16} />
-        </a>
+        </button>
       </div>
     </div>
   )

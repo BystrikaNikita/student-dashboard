@@ -39,10 +39,14 @@ export default function ProfileMenu({ user, onLogout }) {
 
         <ul className="profile__group">
           <li>
-            <a className="profile__item type-body-medium" href="#profile">
+            <button
+              type="button"
+              className="profile__item type-body-medium"
+              popoverTarget="no-page"
+            >
               <Icon name="profile" size={20} />
               Profiel
-            </a>
+            </button>
           </li>
           <li>
             <a className="profile__item type-body-medium" href="#/modules">
@@ -54,12 +58,20 @@ export default function ProfileMenu({ user, onLogout }) {
         <hr />
 
         <div className="profile__group">
-          <a className="profile__item type-body-medium" href="#settings">
+          <button
+            type="button"
+            className="profile__item type-body-medium"
+            popoverTarget="no-page"
+          >
             Instellingen
-          </a>
-          <a className="profile__item type-body-medium" href="#help">
+          </button>
+          <button
+            type="button"
+            className="profile__item type-body-medium"
+            popoverTarget="no-page"
+          >
             Hulp
-          </a>
+          </button>
         </div>
         <hr />
 

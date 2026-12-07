@@ -250,16 +250,6 @@
     cursor: pointer;
   }
 
-  .lessons__popover {
-    margin: auto;
-    padding: var(--space-200);
-    border: 0.0625rem solid var(--line);
-    border-radius: var(--radius-large);
-    background: var(--bg-card);
-    color: var(--text-primary);
-    box-shadow: var(--shadow-floating);
-  }
-
   @container lessons (max-width: 32rem) {
     .lesson {
       flex-wrap: wrap;

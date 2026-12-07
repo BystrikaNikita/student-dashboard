@@ -59,4 +59,15 @@
     border: 0;
     background: var(--line);
   }
+
+  /* Small "this is a demo" popover (menu items and lesson files) */
+  .demo-notice {
+    margin: auto;
+    padding: var(--space-200);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius-large);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-floating);
+  }
 }

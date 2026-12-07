@@ -134,7 +134,7 @@ export default function Lessons({ weeks, doneItems, onToggleItem }) {
         <Icon name="arrow" size={16} />
       </label>
 
-      <p id="no-file" popover="auto" className="lessons__popover type-body">
+      <p id="no-file" popover="auto" className="demo-notice type-body">
         Dit is een demo: er is geen echt bestand.
       </p>
     </section>
