@@ -1,0 +1,297 @@
+@layer components {
+  .lessons {
+    container: lessons / inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-200);
+  }
+
+  .lessons__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  .lessons__meta {
+    color: var(--text-meta-aa);
+  }
+
+  .lessons__filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-050);
+    margin-inline-start: auto;
+    padding: var(--space-050);
+    border: 0;
+    border-radius: var(--radius-panel);
+    background: var(--bg-soft);
+  }
+
+  .lessons__filter label {
+    padding: var(--space-050) var(--space-150);
+    border-radius: var(--radius-round);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease;
+  }
+
+  .lessons__filter label:has(:checked) {
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: 0 0.0625rem 0.1875rem rgb(23 22 26 / 0.15);
+  }
+
+  .lessons__filter label:has(:focus-visible),
+  .lessons__all:has(:focus-visible) {
+    outline: var(--focus-ring) solid var(--primary);
+    outline-offset: var(--focus-offset);
+  }
+
+  .lessons__weeks,
+  .week-block__items {
+    display: grid;
+    gap: var(--space-100);
+  }
+
+  .week-block {
+    border-radius: var(--radius-large);
+    transition: background-color 0.2s ease;
+  }
+
+  .week-block[open] {
+    background: var(--bg-soft);
+  }
+
+  .week-block::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 0.35s ease,
+      content-visibility 0.35s allow-discrete;
+  }
+
+  .week-block[open]::details-content {
+    block-size: auto;
+  }
+
+  .week-block summary {
+    display: flex;
+    align-items: center;
+    gap: var(--space-150);
+    padding: var(--space-200);
+    border-radius: var(--radius-large);
+    list-style: none;
+    cursor: pointer;
+  }
+
+  .week-block summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .week-block summary:hover {
+    box-shadow: var(--hover-border);
+  }
+
+  .week-block summary:focus-visible {
+    box-shadow: none;
+  }
+
+  .week-block__title {
+    display: grid;
+    gap: var(--space-050);
+  }
+
+  .week-block__count {
+    margin-inline-start: auto;
+    text-align: end;
+  }
+
+  .week-block summary svg {
+    flex: none;
+    transition: rotate 0.3s ease;
+  }
+
+  .week-block[open] summary svg {
+    rotate: 180deg;
+  }
+
+  .week-block__items {
+    padding: 0 var(--space-200) var(--space-200);
+  }
+
+  .chip {
+    padding: var(--space-050) var(--space-100);
+    border-radius: var(--radius-round);
+    background: var(--primary-soft);
+    color: var(--text-primary);
+    white-space: nowrap;
+  }
+
+  .chip[data-kind='done'] {
+    background: var(--status-on-track-soft);
+    color: var(--status-on-track);
+  }
+
+  .chip[data-kind='behind'] {
+    background: var(--status-overdue-soft);
+    color: var(--status-overdue);
+  }
+
+  .lesson {
+    display: flex;
+    align-items: center;
+    gap: var(--space-150);
+    padding: var(--space-150);
+    border-radius: var(--radius-medium);
+    background: var(--bg-card);
+    transition:
+      opacity 0.25s ease,
+      translate 0.25s ease,
+      display 0.25s allow-discrete;
+  }
+
+  @starting-style {
+    .lesson {
+      opacity: 0;
+      translate: -1rem 0;
+    }
+  }
+
+  /* :has() — the checked filter decides which parts are visible. */
+  .lessons:has([value='theory']:checked) .lesson:not([data-type='theory']),
+  .lessons:has([value='practice']:checked) .lesson:not([data-type='practice']),
+  .lessons:has([value='self']:checked) .lesson:not([data-type='self']) {
+    display: none;
+    opacity: 0;
+    translate: -1rem 0;
+  }
+
+  .lesson__icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 2.5rem;
+    block-size: 2.5rem;
+    border-radius: var(--radius-medium);
+    background: var(--bg-soft);
+  }
+
+  .lesson__info {
+    flex: 1;
+    min-inline-size: 0;
+    display: grid;
+    gap: var(--space-050);
+  }
+
+  .lesson__title {
+    text-decoration: line-through transparent;
+    transition:
+      color 0.3s ease,
+      text-decoration-color 0.3s ease;
+  }
+
+  .lesson:has(:checked) .lesson__title {
+    color: var(--text-meta-aa);
+    text-decoration-color: currentColor;
+  }
+
+  .lesson__sub {
+    color: var(--text-secondary);
+  }
+
+  .lesson__end {
+    display: flex;
+    align-items: center;
+    gap: var(--space-150);
+  }
+
+  .lesson__material {
+    color: var(--primary);
+  }
+
+  .lesson__material:hover {
+    text-decoration: underline;
+  }
+
+  .lesson__check {
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
+    accent-color: var(--primary);
+    cursor: pointer;
+  }
+
+  .lesson__check:checked {
+    animation: check-pop 0.3s ease;
+  }
+
+  @keyframes check-pop {
+    50% {
+      scale: 1.35;
+    }
+  }
+
+  /* Earlier weeks stay hidden until "show all" is checked. */
+  .lessons:not(:has(.lessons__all :checked)) [data-earlier='true'],
+  .lessons:not(:has(.lessons__all :checked)) [data-when='open'],
+  .lessons:has(.lessons__all :checked) [data-when='closed'] {
+    display: none;
+  }
+
+  .lessons__all {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: var(--space-050);
+    border-radius: var(--radius-small);
+    color: var(--primary);
+    cursor: pointer;
+  }
+
+  .lessons__popover {
+    margin: auto;
+    padding: var(--space-200);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius-large);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-floating);
+  }
+
+  @container lessons (max-width: 32rem) {
+    .lesson {
+      flex-wrap: wrap;
+    }
+
+    .lesson__icon {
+      display: none;
+    }
+
+    .lesson__info {
+      flex-basis: 100%;
+    }
+
+    .lesson__end {
+      flex: 1;
+    }
+
+    .lesson__check {
+      margin-inline-start: auto;
+    }
+
+    .week-block summary {
+      flex-wrap: wrap;
+      padding-inline: var(--space-150);
+    }
+
+    .week-block__title {
+      flex-basis: 100%;
+    }
+
+    .week-block__items {
+      padding-inline: var(--space-100);
+    }
+  }
+}
