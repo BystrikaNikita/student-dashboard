@@ -1,16 +1,75 @@
+import Sidebar from './components/Sidebar'
+import ThemeToggle from './components/ThemeToggle'
+import YearCard from './components/YearCard'
+import { years, navigation } from './data/modules'
 import { useRoute } from './hooks/useRoute'
+import Overview from './pages/Overview'
 import Styleguide from './pages/Styleguide'
+import './App.css'
+
+const HEADINGS = {
+  overview: {
+    eyebrow: 'Dinsdag 17 november · week 10',
+    title: (
+      <>
+        Hoi Nikita<span className="app__long">, dit is je week</span>
+      </>
+    ),
+  },
+  modules: {
+    eyebrow: 'Bachelor MCT · 30 sp bezig dit academiejaar',
+    title: 'Mijn modules',
+  },
+  calendar: {
+    eyebrow: 'Week 10 · 16 – 22 november 2026',
+    title: 'Kalender',
+  },
+  statistics: { title: 'Statistiek' },
+}
 
 function App() {
   const route = useRoute()
 
   if (route === 'styleguide') return <Styleguide />
 
+  const [section] = route.split('/')
+  const active = section in HEADINGS ? section : 'overview'
+  const heading = HEADINGS[active]
+
   return (
-    <main>
-      <h1 className="type-h1">Dashboard</h1>
-      <a href="#/styleguide">Styleguide</a>
-    </main>
+    <div className="app">
+      <Sidebar items={navigation} active={active} />
+
+      <div className="app__content">
+        <header className="app__topbar">
+          <div className="app__heading">
+            <div className="app__header">
+              <p className="type-small app__eyebrow">{heading.eyebrow}</p>
+              <h1 className="type-h1">{heading.title}</h1>
+            </div>
+          </div>
+          <div className="app__top-actions">
+            <ThemeToggle />
+          </div>
+        </header>
+
+        <main className="app__main">
+          {active === 'overview' && <Overview />}
+
+          {active === 'modules' && (
+            <section className="app__section" aria-label="Studiejaren">
+              {years.map((year, i) => (
+                <YearCard key={year.year} {...year} defaultOpen={i === 0} />
+              ))}
+            </section>
+          )}
+
+          <a className="app__link type-small-medium" href="#/styleguide">
+            Bekijk de style guide
+          </a>
+        </main>
+      </div>
+    </div>
   )
 }
 
