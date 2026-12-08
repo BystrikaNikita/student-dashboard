@@ -29,7 +29,7 @@ export const colorFamilies = {
     '910',
     '930',
   ],
-  indigo: ['040', '330', '350', '410', '450', '550', '770', '790'],
+  indigo: ['040', '250', '330', '350', '410', '450', '550', '770', '790'],
   blue: ['680'],
   teal: ['740'],
   green: ['080', '450', '710', '860'],
@@ -53,7 +53,7 @@ export const colorTokens = {
     'text-on-dark-soft',
     'text-meta-aa',
   ],
-  primary: ['primary'],
+  primary: ['primary', 'primary-text'],
   'primary-soft': ['primary-soft'],
   'primary-hover': ['primary-hover'],
   status: [

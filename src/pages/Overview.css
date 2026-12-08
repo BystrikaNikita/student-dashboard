@@ -1,0 +1,133 @@
+@layer components {
+  /* Container query: the layout follows the width available next to the
+     sidebar (which can collapse), not the window width. */
+  .overview {
+    container: overview / inline-size;
+  }
+
+  .overview__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'next' 'time' 'agenda' 'modules';
+    gap: var(--section-space);
+  }
+
+  @container overview (min-width: 58rem) {
+    .overview__grid {
+      grid-template-columns: minmax(0, 1fr) 22.8125rem;
+      grid-template-rows: auto auto 1fr;
+      grid-template-areas:
+        'next time'
+        'modules agenda'
+        'modules agenda';
+      align-items: start;
+    }
+
+    .overview__grid > .next-step {
+      align-self: stretch;
+    }
+  }
+
+  .next-step {
+    grid-area: next;
+  }
+  .study-time {
+    grid-area: time;
+  }
+  .agenda {
+    grid-area: agenda;
+  }
+  .modules {
+    grid-area: modules;
+    container: modules / inline-size;
+  }
+
+  .panel {
+    display: grid;
+    align-content: start;
+    gap: var(--space-150);
+    min-inline-size: 0;
+    padding: var(--space-300);
+    border-radius: var(--radius-card);
+    background: var(--bg-card);
+  }
+
+  .panel__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-100);
+  }
+
+  .agenda {
+    gap: var(--space-300);
+  }
+
+  .agenda .todo {
+    padding-block-start: var(--space-300);
+    border-block-start: 0.0625rem solid var(--line);
+  }
+
+  .modules__meta {
+    margin-inline-end: auto;
+    color: var(--text-meta-aa);
+  }
+
+  .modules__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-050);
+    color: var(--primary-text);
+  }
+
+  .modules__link:hover {
+    text-decoration: underline;
+  }
+
+  .modules__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+    gap: var(--space-200);
+  }
+
+  .modules__grid > li {
+    display: grid;
+  }
+
+  /* Narrow: modules as a horizontal carousel with native scroll snapping. */
+  @container modules (max-width: 30rem) {
+    .modules__grid {
+      grid-auto-flow: column;
+      grid-template-columns: none;
+      grid-auto-columns: 85%;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding-block-end: var(--space-100);
+    }
+
+    .modules__grid > li {
+      scroll-snap-align: start;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .panel {
+      padding: var(--card-padding);
+    }
+
+    .next-step {
+      padding: var(--card-padding);
+    }
+
+    /* As in the mobile design: no month calendar on the overview. */
+    .agenda .calendar {
+      display: none;
+    }
+
+    .agenda .todo {
+      padding: 0;
+      border: 0;
+    }
+  }
+}

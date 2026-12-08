@@ -1,0 +1,46 @@
+@layer components {
+  .day-chart {
+    inline-size: 100%;
+    block-size: 9rem;
+    overflow: visible;
+  }
+
+  .day-chart rect {
+    rx: var(--radius-default);
+  }
+
+  .day-chart__planned {
+    fill: var(--primary-soft);
+    stroke: var(--primary);
+    stroke-width: 0.09375rem;
+    stroke-dasharray: 1.25 1.25; /* of pathLength 100: 40 whole pairs */
+  }
+
+  .day-chart__empty {
+    fill: var(--chart-planned);
+  }
+
+  .day-chart__done {
+    fill: var(--chart-done);
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: grow 0.6s 0.2s ease both;
+  }
+
+  @keyframes grow {
+    from {
+      scale: 1 0;
+    }
+  }
+
+  .day-chart text {
+    fill: var(--text-meta-aa);
+    font-size: var(--type-small-size);
+    text-anchor: middle;
+  }
+
+  .day-chart [data-today] text {
+    fill: var(--text-primary);
+    font-weight: 600;
+  }
+}

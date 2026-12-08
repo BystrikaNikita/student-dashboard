@@ -1,0 +1,379 @@
+@layer components {
+  .planner {
+    container: calendar-page / inline-size;
+    display: grid;
+    gap: var(--section-space);
+  }
+
+  .planner__side {
+    display: grid;
+    align-content: start;
+    gap: var(--section-space);
+  }
+
+  @media (min-width: 70rem) {
+    .planner {
+      grid-template-columns: minmax(0, 1fr) 22.8125rem;
+      align-items: start;
+    }
+  }
+
+  .planner__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  .planner__weeks {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  /* Fixed minimum width, so the arrows stay put when the number changes. */
+  .planner__week {
+    min-inline-size: 4.5rem;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .planner__add {
+    margin-inline-start: auto;
+  }
+
+  .icon-button:disabled {
+    opacity: var(--opacity-40);
+    cursor: default;
+    box-shadow: none;
+  }
+
+  /* Segmented switch: native radios, styled with :has(). */
+  .switch {
+    display: flex;
+    gap: var(--space-100);
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .switch label {
+    padding: var(--space-100) var(--space-200);
+    border-radius: var(--radius-round);
+    cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      box-shadow 0.15s ease;
+  }
+
+  .switch label:hover {
+    box-shadow: var(--hover-border);
+  }
+
+  .switch label:has(input:checked) {
+    background: var(--text-primary);
+    color: var(--bg-card);
+  }
+
+  .switch label:has(input:focus-visible) {
+    outline: var(--focus-ring) solid var(--primary);
+    outline-offset: var(--focus-offset);
+  }
+
+  .planner__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-200);
+    color: var(--text-secondary);
+  }
+
+  .planner__legend li {
+    display: flex;
+    align-items: center;
+    gap: var(--space-100);
+  }
+
+  .planner__legend li::before {
+    content: '';
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+    border-radius: 0.25rem;
+    background: var(--bg-soft);
+    border: 0.0625rem solid var(--line-strong);
+  }
+
+  .planner__legend [data-kind='planned']::before {
+    background: var(--bg-card);
+    border: 0.09375rem dashed var(--text-primary);
+  }
+
+  .planner__legend [data-kind='done']::before {
+    background: var(--primary-soft);
+    border-color: var(--primary-soft);
+  }
+
+  .planner__legend [data-kind='deadline']::before {
+    background: var(--status-deadline-soft);
+    border-color: var(--status-deadline);
+  }
+
+  .planner__hint {
+    color: var(--text-meta-aa);
+  }
+
+  .planner__tasks {
+    display: grid;
+    gap: var(--space-150);
+  }
+
+  .unplanned {
+    display: grid;
+    gap: var(--space-050);
+    padding: var(--space-150);
+    border-radius: var(--radius-large);
+    background: var(--bg-soft);
+    animation: unplanned-in 0.3s ease both;
+  }
+
+  @keyframes unplanned-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+  }
+
+  .unplanned__head {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: var(--space-100);
+  }
+
+  .remove-button {
+    display: grid;
+    flex: none;
+    place-items: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    border-radius: var(--radius-round);
+    color: var(--text-secondary);
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease,
+      scale 0.15s ease;
+  }
+
+  .remove-button:hover {
+    background: var(--status-overdue-soft);
+    color: var(--status-overdue);
+  }
+
+  .remove-button:active {
+    scale: 0.85;
+  }
+
+  /* Inside clipped blocks the focus ring has to stay within the button's edge. */
+  .remove-button:focus-visible {
+    outline-offset: 0;
+  }
+
+  .undo {
+    position: fixed;
+    inset-block-end: var(--space-200);
+    inset-inline: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: var(--space-150);
+    inline-size: fit-content;
+    max-inline-size: calc(100% - 2 * var(--space-200));
+    margin-inline: auto;
+    padding: var(--space-100) var(--space-150);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius-large);
+    background: var(--bg-card);
+    box-shadow: var(--shadow-panel);
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease;
+  }
+
+  /* Stays in the DOM so the live region is announced. */
+  .undo[data-open='false'] {
+    opacity: 0;
+    translate: 0 1rem;
+    pointer-events: none;
+  }
+
+  .undo__action {
+    color: var(--primary-text);
+    text-decoration: underline;
+  }
+
+  .pill {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-100);
+    padding: var(--space-100) var(--space-150);
+    border-radius: var(--radius-round);
+    background: var(--bg-soft);
+    cursor: pointer;
+    transition: box-shadow 0.15s ease;
+  }
+
+  .pill:hover {
+    box-shadow: var(--hover-border);
+  }
+
+  .pill:active {
+    background: var(--primary-soft);
+    color: var(--primary-text);
+  }
+
+  /* One border at a time: the focus ring replaces the hover border. */
+  .pill:focus-visible,
+  .switch label:has(input:focus-visible) {
+    box-shadow: none;
+  }
+
+  .unplanned .pill {
+    margin-block-start: var(--space-050);
+    background: var(--bg-card);
+  }
+
+  .own-task summary {
+    list-style: none;
+    color: var(--text-secondary);
+  }
+
+  .own-task summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .own-task form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-100);
+    padding-block-start: var(--space-150);
+  }
+
+  .own-task input {
+    flex: 1;
+    min-inline-size: 10rem;
+  }
+
+  .field {
+    inline-size: 100%;
+    padding: var(--space-100) var(--space-150);
+    border: 0.0625rem solid var(--line-strong);
+    border-radius: var(--radius-default);
+    background: var(--bg-card);
+  }
+
+  .month {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+  }
+
+  .month th {
+    padding: var(--space-050);
+    font-weight: 500;
+    color: var(--text-meta-aa);
+  }
+
+  .month thead th:first-child {
+    inline-size: 2.5rem;
+  }
+
+  .month th button {
+    padding: var(--space-100);
+    border-radius: var(--radius-round);
+    color: var(--primary-text);
+  }
+
+  .month th button:hover {
+    box-shadow: var(--hover-border);
+  }
+
+  .month td {
+    block-size: 6rem;
+    padding: var(--space-050);
+    border: 0.0625rem solid var(--line);
+    vertical-align: top;
+    overflow-wrap: anywhere;
+  }
+
+  .month td > span {
+    display: block;
+    margin-block-end: var(--space-025);
+  }
+
+  .month td[data-today='true'] {
+    background: var(--primary-soft);
+  }
+
+  .month__blocks {
+    color: var(--text-secondary);
+  }
+
+  .block-dialog {
+    inline-size: min(24rem, 100% - 2rem);
+    margin: auto;
+    padding: var(--space-300);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius-card);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-dialog);
+    opacity: 0;
+    translate: 0 1rem;
+    transition:
+      opacity 0.2s ease,
+      translate 0.2s ease,
+      overlay 0.2s allow-discrete,
+      display 0.2s allow-discrete;
+  }
+
+  .block-dialog[open] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .block-dialog[open] {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  .block-dialog::backdrop {
+    background: rgb(0 0 0 / 0.4);
+  }
+
+  .block-dialog form,
+  .block-dialog label {
+    display: grid;
+    gap: var(--space-100);
+  }
+
+  .block-dialog form {
+    gap: var(--space-200);
+  }
+
+  .block-dialog__error {
+    color: var(--status-overdue);
+  }
+
+  .block-dialog__error:empty {
+    display: none;
+  }
+
+  .block-dialog__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-100);
+  }
+}

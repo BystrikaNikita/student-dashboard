@@ -1,0 +1,73 @@
+/*
+ * Shared style for floating panels (Notifications, ProfileMenu).
+ * Native popover: open/close, click outside and esc are built into the browser.
+ * Position: anchor positioning, the panel hangs below the button (popovertarget
+ * provides the anchor), right-aligned.
+ */
+@layer components {
+  .floating-panel {
+    position: fixed;
+    inset: auto;
+    position-area: bottom span-left;
+    margin: 0;
+    margin-block-start: var(--space-100);
+    padding: 0;
+    border: 0;
+    inline-size: var(--panel-width, 17.5rem);
+    max-inline-size: calc(100vw - 2 * var(--space-100));
+    max-block-size: calc(100dvh - 5rem);
+    overflow: auto;
+    border-radius: var(--radius-large);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-panel);
+
+    /* Closing: 140ms ease-in */
+    opacity: 0;
+    translate: 0 -0.5rem;
+    transition:
+      opacity 0.14s ease-in,
+      translate 0.14s ease-in,
+      display 0.14s allow-discrete,
+      overlay 0.14s allow-discrete;
+  }
+
+  /* Opening: fade + 0.5rem down, 180ms ease-out */
+  .floating-panel:popover-open {
+    opacity: 1;
+    translate: 0 0;
+    transition-duration: 0.18s;
+    transition-timing-function: ease-out;
+  }
+
+  @starting-style {
+    .floating-panel:popover-open {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  /* Browsers without anchor positioning: fixed spot at the top right. */
+  @supports not (position-area: bottom) {
+    .floating-panel {
+      inset: 4.5rem var(--page-margin) auto auto;
+    }
+  }
+
+  .floating-panel hr {
+    block-size: 0.0625rem;
+    border: 0;
+    background: var(--line);
+  }
+
+  /* Small "this is a demo" popover (menu items and lesson files) */
+  .demo-notice {
+    margin: auto;
+    padding: var(--space-200);
+    border: 0.0625rem solid var(--line);
+    border-radius: var(--radius-large);
+    background: var(--bg-card);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-floating);
+  }
+}

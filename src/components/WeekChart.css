@@ -1,0 +1,42 @@
+@layer components {
+  .week-chart {
+    inline-size: 100%;
+    block-size: 10rem;
+    overflow: visible;
+  }
+
+  .week-chart__slot rect,
+  .week-chart__slot text {
+    transition:
+      x 0.5s ease,
+      y 0.5s ease,
+      width 0.5s ease,
+      height 0.5s ease,
+      opacity 0.3s ease;
+  }
+
+  /* Taller bars than in the study chart, so more pairs: 40 of pathLength 100. */
+  .week-chart .chart__planned {
+    stroke-dasharray: 1.25 1.25;
+  }
+
+  .week-chart__slot[data-hidden] {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .week-chart__slot:hover .chart__done {
+    fill: var(--primary-hover);
+  }
+
+  .week-chart text {
+    fill: var(--text-meta-aa);
+    font-size: var(--type-small-size);
+    text-anchor: middle;
+  }
+
+  .week-chart__slot[data-current] text {
+    fill: var(--text-primary);
+    font-weight: 600;
+  }
+}

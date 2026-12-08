@@ -36,7 +36,9 @@ export default function YearCard({
             role="img"
             aria-label={`${earnedCredits} van ${totalCredits} studiepunten behaald, ${activeCredits} bezig`}
           >
-            <span style={{ flexGrow: earnedCredits }} data-kind="earned" />
+            {earnedCredits > 0 && (
+              <span style={{ flexGrow: earnedCredits }} data-kind="earned" />
+            )}
             <span style={{ flexGrow: activeCredits }} data-kind="active" />
             <span style={{ flexGrow: open }} data-kind="open" />
           </div>
@@ -54,7 +56,7 @@ export default function YearCard({
         {modules.map((m) => (
           <ModuleCard key={m.name} {...m} timer={timer} />
         ))}
-        <CompletedModules modules={completed} />
+        {completed.length > 0 && <CompletedModules modules={completed} />}
       </div>
     </details>
   )

@@ -126,7 +126,7 @@
     gap: var(--space-100);
     list-style: none;
     cursor: pointer;
-    color: var(--primary);
+    color: var(--primary-text);
   }
 
   .completed__toggle summary::-webkit-details-marker {

@@ -1,0 +1,227 @@
+@layer components {
+  .app {
+    display: flex;
+    min-block-size: 100dvh;
+  }
+
+  .app > .sidebar {
+    position: sticky;
+    inset-block-start: 0;
+    block-size: 100dvh;
+    flex-shrink: 0;
+    /* Above the page content, so the whole edge button stays clickable. */
+    z-index: 1;
+  }
+
+  .app__content {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .app__topbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-150);
+    padding: var(--space-200) var(--page-margin);
+  }
+
+  .app__top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-150);
+  }
+
+  .app__heading {
+    display: flex;
+    align-items: center;
+    gap: var(--space-200);
+  }
+
+  /* Same 44×44 as the other top bar buttons. */
+  .app__heading .icon-button {
+    inline-size: 2.75rem;
+    block-size: 2.75rem;
+  }
+
+  /* On the page background the soft button needs the card colour, like the
+     other top bar buttons. */
+  .app__heading .icon-button:not(:active) {
+    background: var(--bg-card);
+  }
+
+  .app__eyebrow a:hover {
+    text-decoration: underline;
+  }
+
+  /* Period of the statistics page, as in the design next to the timer. */
+  .app__range {
+    block-size: 2.75rem;
+    border: 0;
+    border-radius: var(--radius-round);
+    background-color: var(--bg-card);
+    cursor: pointer;
+  }
+
+  .app__range:hover {
+    box-shadow: var(--hover-border);
+  }
+
+  .app__range:focus-visible {
+    box-shadow: none;
+  }
+
+  .app__eyebrow {
+    color: var(--text-meta-aa);
+  }
+
+  .app__link {
+    justify-self: start;
+    color: var(--primary-text);
+  }
+
+  .app__link:hover {
+    text-decoration: underline;
+  }
+
+  .app__main {
+    display: grid;
+    gap: var(--section-space);
+    padding: 0 var(--page-margin) var(--page-margin);
+  }
+
+  .app__section {
+    display: grid;
+    gap: var(--card-space);
+    align-content: start;
+  }
+
+  .app__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-200);
+  }
+
+  /* View transition: only the page content slides; the sidebar stays put. */
+  .app__main {
+    view-transition-name: page;
+  }
+
+  ::view-transition-old(page) {
+    animation: page-out 0.18s ease both;
+  }
+
+  ::view-transition-new(page) {
+    animation: page-in 0.3s 0.1s ease both;
+  }
+
+  @keyframes page-out {
+    to {
+      opacity: 0;
+      translate: 0 -0.5rem;
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+
+  /* Local transitions (e.g. calendar week/month) leave the page itself still. */
+  html[data-transition='local']::view-transition-old(page) {
+    display: none;
+  }
+
+  html[data-transition='local']::view-transition-new(page) {
+    animation: none;
+  }
+
+  /* Mobile: the sidebar becomes a bottom tab bar, the timer floats above it. */
+  @media (max-width: 48rem) {
+    .app {
+      flex-direction: column;
+      padding-block-end: 10rem;
+    }
+
+    .app__long,
+    .app .search-field__text,
+    .app .search-field .key {
+      position: absolute;
+      inline-size: 0.0625rem;
+      block-size: 0.0625rem;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .app .search-field {
+      justify-content: center;
+      inline-size: 2.75rem;
+      padding: 0;
+    }
+
+    .app > .sidebar {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 20;
+      inline-size: 100%;
+      min-block-size: 0;
+      block-size: auto;
+      padding: var(--space-100);
+      border-block-start: 0.0625rem solid var(--line);
+    }
+
+    .app .sidebar__logo,
+    .app .sidebar__edge {
+      display: none;
+    }
+
+    .app .sidebar__list {
+      flex-direction: row;
+    }
+
+    .app .sidebar__list > li {
+      flex: 1;
+      min-inline-size: 0;
+    }
+
+    .app .sidebar__item {
+      flex-direction: column;
+      justify-content: center;
+      gap: var(--space-025);
+      padding: var(--space-100) var(--space-025);
+      font-size: var(--type-small-size);
+    }
+
+    .app .sidebar__item > span {
+      opacity: 1;
+    }
+
+    .app .timer {
+      position: fixed;
+      inset: auto var(--space-200) 5.5rem;
+      z-index: 19;
+    }
+
+    .app .timer__button {
+      justify-content: center;
+      inline-size: 100%;
+      block-size: 3.5rem;
+      box-shadow: var(--shadow-floating);
+    }
+
+    .app .timer__wrap {
+      inset: auto 0 100%;
+      padding-block: 0 var(--space-100);
+    }
+
+    .app .timer__panel {
+      inline-size: 100%;
+    }
+  }
+}

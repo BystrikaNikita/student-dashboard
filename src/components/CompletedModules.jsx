@@ -26,10 +26,7 @@ export default function CompletedModules({ modules }) {
       <ul className="completed__grid">
         {modules.map((m) => (
           <li key={m.name}>
-            <a
-              className="completed__tile"
-              href={`#/modules/${slugify(m.name)}`}
-            >
+            <a className="completed__tile" href={`/modules/${slugify(m.name)}`}>
               <span className="completed__check" aria-hidden="true">
                 <Icon name="check" size={16} />
               </span>

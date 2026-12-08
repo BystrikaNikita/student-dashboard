@@ -1,0 +1,58 @@
+@layer components {
+  .calendar {
+    display: grid;
+    gap: var(--space-150);
+  }
+
+  .calendar__buttons {
+    display: flex;
+    gap: var(--space-100);
+  }
+
+  .calendar__table {
+    inline-size: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    text-align: center;
+    color: var(--text-secondary);
+  }
+
+  .calendar__table th {
+    padding-block-end: var(--space-100);
+    font-weight: 400;
+    color: var(--text-meta-aa);
+  }
+
+  .calendar__table td {
+    block-size: 1.875rem;
+    padding: 0;
+  }
+
+  .calendar__table td > span {
+    display: inline-grid;
+    place-items: center;
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
+    border-radius: var(--radius-round);
+  }
+
+  .calendar__table [data-kind='today'] {
+    background: var(--bg-hero);
+    color: var(--text-on-dark);
+  }
+
+  .calendar__table [data-kind='overdue'] {
+    background: var(--status-overdue-soft);
+    color: var(--status-overdue);
+  }
+
+  .calendar__table [data-kind='deadline'] {
+    background: var(--status-deadline-soft);
+    color: var(--status-deadline);
+  }
+
+  .calendar__table [data-kind='resit'] {
+    background: var(--status-resit-soft);
+    color: var(--status-resit);
+  }
+}

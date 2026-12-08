@@ -45,6 +45,7 @@
     --color-gray-930: #0f0f13;
     /* indigo */
     --color-indigo-040: #ececfd;
+    --color-indigo-250: #8b8bf7;
     --color-indigo-330: #6262f5;
     --color-indigo-350: #5f5fee;
     --color-indigo-410: #5454db;
@@ -165,6 +166,11 @@
     --text-meta-aa: light-dark(var(--color-gray-570), var(--color-gray-350));
     /* primary */
     --primary: light-dark(var(--color-indigo-450), var(--color-indigo-350));
+    /* primary as text colour: lighter in dark so it meets WCAG AA */
+    --primary-text: light-dark(
+      var(--color-indigo-450),
+      var(--color-indigo-250)
+    );
     /* primary-soft */
     --primary-soft: light-dark(
       var(--color-indigo-040),

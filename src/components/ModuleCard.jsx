@@ -25,7 +25,7 @@ export default function ModuleCard({
   status = 'on-track',
   percent,
   task,
-  href = `#/modules/${slugify(name)}`,
+  href = `/modules/${slugify(name)}`,
   timer,
 }) {
   const isActive = timer?.isActive(task.title) ?? false
