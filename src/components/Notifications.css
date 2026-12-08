@@ -4,14 +4,18 @@
   }
 
   .notifications__button {
+    --notifications-button-bg: var(--bg-card);
+    --notifications-button-color: var(--text-primary);
+    --notifications-button-shadow: none;
     position: relative;
     display: inline-grid;
     place-items: center;
     inline-size: 2.75rem;
     block-size: 2.75rem;
     border-radius: var(--radius-round);
-    background: var(--bg-card);
-    color: var(--text-primary);
+    background: var(--notifications-button-bg);
+    color: var(--notifications-button-color);
+    box-shadow: var(--notifications-button-shadow);
     transition:
       background-color 0.15s ease,
       color 0.15s ease,
@@ -19,16 +23,17 @@
   }
 
   .notifications__button:hover {
-    box-shadow: var(--hover-border);
+    --notifications-button-shadow: var(--hover-border);
   }
 
   /* Open: soft primary fill; hovering adds the inner border. */
   .notifications__button:has(+ :popover-open) {
-    background: var(--primary-soft);
-    color: var(--primary-text);
+    --notifications-button-bg: var(--primary-soft);
+    --notifications-button-color: var(--primary-text);
   }
 
   .notifications__dot {
+    --notifications-dot-shadow: 0 0 0 0.125rem var(--bg-card);
     position: absolute;
     inset-block-start: 0.5rem;
     inset-inline-end: 0.625rem;
@@ -36,13 +41,14 @@
     block-size: 0.5rem;
     border-radius: var(--radius-round);
     background: var(--status-overdue);
-    box-shadow: 0 0 0 0.125rem var(--bg-card);
+    box-shadow: var(--notifications-dot-shadow);
   }
 
   .notifications__button:has(+ :popover-open) .notifications__dot {
-    box-shadow: 0 0 0 0.125rem var(--primary-soft);
+    --notifications-dot-shadow: 0 0 0 0.125rem var(--primary-soft);
   }
 
+  /* Overrides a variable of .floating-panel (default 17.5rem). */
   .notifications__panel {
     --panel-width: 23.75rem;
   }
@@ -74,8 +80,9 @@
   }
 
   .notifications__mark-all {
+    --notifications-mark-all-color: var(--primary-text);
     margin-inline-start: auto;
-    color: var(--primary-text);
+    color: var(--notifications-mark-all-color);
     border-radius: var(--radius-small);
   }
 
@@ -84,55 +91,64 @@
   }
 
   .notifications__mark-all:disabled {
-    color: var(--text-meta-aa);
+    --notifications-mark-all-color: var(--text-meta-aa);
     cursor: default;
   }
 
   /* A single notification */
   .notification {
+    --notification-bg: transparent;
+    --notification-color: var(--text-secondary);
+    --notification-shadow: none;
     display: flex;
     align-items: flex-start;
     gap: var(--space-150);
     inline-size: 100%;
     padding: 0.875rem var(--space-250);
     text-align: start;
-    color: var(--text-secondary);
+    color: var(--notification-color);
+    background: var(--notification-bg);
+    box-shadow: var(--notification-shadow);
     transition:
       background-color 0.2s ease,
       box-shadow 0.15s ease;
   }
 
   .notification[data-read='false'] {
-    background: var(--bg-soft);
-    color: var(--text-primary);
+    --notification-bg: var(--bg-soft);
+    --notification-color: var(--text-primary);
   }
 
   .notification:hover {
-    box-shadow: var(--hover-border);
+    --notification-shadow: var(--hover-border);
   }
 
   .notification__icon {
+    --notification-icon-bg: transparent;
+    --notification-icon-color: currentColor;
     display: grid;
     place-items: center;
     flex-shrink: 0;
     inline-size: 2.25rem;
     block-size: 2.25rem;
     border-radius: 0.625rem;
+    background: var(--notification-icon-bg);
+    color: var(--notification-icon-color);
   }
 
   .notification__icon--overdue {
-    background: var(--status-overdue-soft);
-    color: var(--status-overdue);
+    --notification-icon-bg: var(--status-overdue-soft);
+    --notification-icon-color: var(--status-overdue);
   }
 
   .notification__icon--lesson {
-    background: var(--primary-soft);
-    color: var(--primary-text);
+    --notification-icon-bg: var(--primary-soft);
+    --notification-icon-color: var(--primary-text);
   }
 
   .notification__icon--resit {
-    background: var(--status-resit-soft);
-    color: var(--status-resit);
+    --notification-icon-bg: var(--status-resit-soft);
+    --notification-icon-color: var(--status-resit);
   }
 
   .notification__text {

@@ -10,12 +10,13 @@
   /* Square top edge; the mask rounds the corners. The stroke covers the
      dashes, so the done part has one solid outline. */
   .plan-bar .plan-bar__done {
+    --plan-bar-stroke: var(--chart-done);
     rx: 0;
-    stroke: var(--chart-done);
+    stroke: var(--plan-bar-stroke);
     stroke-width: 0.125rem; /* a little wider than the dashes: no fringe */
   }
 
   .chart__slot:is(:hover, :focus-visible) .plan-bar .plan-bar__done {
-    stroke: var(--primary-hover);
+    --plan-bar-stroke: var(--primary-hover);
   }
 }

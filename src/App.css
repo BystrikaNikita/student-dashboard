@@ -47,9 +47,10 @@
   }
 
   /* On the page background the soft button needs the card colour, like the
-     other top bar buttons. */
+     other top bar buttons.
+     Overrides a variable of .icon-button (IconButton.css). */
   .app__heading .icon-button:not(:active) {
-    background: var(--bg-card);
+    --icon-button-bg: var(--bg-card);
   }
 
   .app__eyebrow a:hover {

@@ -55,18 +55,21 @@
   }
 
   .sg__toc a {
+    --sg-toc-link-bg: transparent;
+    --sg-toc-link-color: var(--text-secondary);
     display: block;
     padding: var(--space-100) var(--space-150);
     border-radius: var(--radius-medium);
-    color: var(--text-secondary);
+    color: var(--sg-toc-link-color);
+    background: var(--sg-toc-link-bg);
     transition:
       background-color 0.15s ease,
       color 0.15s ease;
   }
 
   .sg__toc a:hover {
-    background: var(--bg-card);
-    color: var(--text-primary);
+    --sg-toc-link-bg: var(--bg-card);
+    --sg-toc-link-color: var(--text-primary);
   }
 
   .sg__main {

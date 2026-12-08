@@ -65,39 +65,43 @@
   }
 
   .year-card__bar > span {
+    --year-card-segment-bg: transparent;
     flex-basis: 0;
     min-inline-size: 0;
     border-radius: var(--radius-round);
+    background: var(--year-card-segment-bg);
     transition: flex-grow 0.6s ease;
   }
 
   .year-card__bar > [data-kind='earned'] {
-    background: var(--chart-earned);
+    --year-card-segment-bg: var(--chart-earned);
   }
   .year-card__bar > [data-kind='active'] {
-    background: var(--primary);
+    --year-card-segment-bg: var(--primary);
   }
   .year-card__bar > [data-kind='open'] {
-    background: var(--line);
+    --year-card-segment-bg: var(--line);
   }
 
   .year-card__button {
+    --year-card-button-bg: var(--bg-soft);
+    --year-card-button-color: var(--text-primary);
     display: grid;
     place-items: center;
     flex-shrink: 0;
     inline-size: 2.25rem;
     block-size: 2.25rem;
     border-radius: var(--radius-round);
-    background: var(--bg-soft);
-    color: var(--text-primary);
+    background: var(--year-card-button-bg);
+    color: var(--year-card-button-color);
     transition:
       background-color 0.15s ease,
       color 0.15s ease;
   }
 
   .year-card__header:hover .year-card__button {
-    background: var(--primary);
-    color: var(--text-on-dark);
+    --year-card-button-bg: var(--primary);
+    --year-card-button-color: var(--text-on-dark);
   }
 
   .year-card__button svg {

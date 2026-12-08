@@ -29,30 +29,34 @@
   }
 
   .calendar__table td > span {
+    --calendar-day-bg: transparent;
+    --calendar-day-color: currentColor;
     display: inline-grid;
     place-items: center;
     inline-size: 1.625rem;
     block-size: 1.625rem;
     border-radius: var(--radius-round);
+    background: var(--calendar-day-bg);
+    color: var(--calendar-day-color);
   }
 
   .calendar__table [data-kind='today'] {
-    background: var(--bg-hero);
-    color: var(--text-on-dark);
+    --calendar-day-bg: var(--bg-hero);
+    --calendar-day-color: var(--text-on-dark);
   }
 
   .calendar__table [data-kind='overdue'] {
-    background: var(--status-overdue-soft);
-    color: var(--status-overdue);
+    --calendar-day-bg: var(--status-overdue-soft);
+    --calendar-day-color: var(--status-overdue);
   }
 
   .calendar__table [data-kind='deadline'] {
-    background: var(--status-deadline-soft);
-    color: var(--status-deadline);
+    --calendar-day-bg: var(--status-deadline-soft);
+    --calendar-day-color: var(--status-deadline);
   }
 
   .calendar__table [data-kind='resit'] {
-    background: var(--status-resit-soft);
-    color: var(--status-resit);
+    --calendar-day-bg: var(--status-resit-soft);
+    --calendar-day-color: var(--status-resit);
   }
 }

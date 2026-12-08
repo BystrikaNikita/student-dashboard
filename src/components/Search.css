@@ -29,9 +29,10 @@
   }
 
   .key {
+    --key-bg: var(--bg-soft);
     padding: var(--space-025) 0.375rem;
     border-radius: var(--radius-small);
-    background: var(--bg-soft);
+    background: var(--key-bg);
     color: var(--text-meta-aa);
     font-family: inherit;
   }
@@ -149,7 +150,7 @@
   }
 
   .search-dialog__footer .key {
-    background: var(--bg-card);
+    --key-bg: var(--bg-card);
   }
 
   .search-dialog__hint {
@@ -189,32 +190,36 @@
   }
 
   .result {
+    --result-bg: transparent;
     display: flex;
     align-items: center;
     gap: var(--space-150);
     padding: 0.625rem var(--space-150);
     border-radius: var(--radius-medium);
     cursor: pointer;
+    background: var(--result-bg);
   }
 
   .result[aria-selected='true'] {
-    background: var(--primary-soft);
+    --result-bg: var(--primary-soft);
   }
 
   .result__icon,
   .tile__icon {
+    --search-icon-bg: var(--bg-soft);
+    --search-icon-color: var(--text-primary);
     display: grid;
     place-items: center;
     flex-shrink: 0;
     inline-size: 2.25rem;
     block-size: 2.25rem;
     border-radius: 0.625rem;
-    background: var(--bg-soft);
-    color: var(--text-primary);
+    background: var(--search-icon-bg);
+    color: var(--search-icon-color);
   }
 
   .result__icon--active {
-    background: var(--bg-card);
+    --search-icon-bg: var(--bg-card);
   }
 
   .result__text {
@@ -233,16 +238,21 @@
     color: var(--text-meta-aa);
   }
 
+  .result__meta {
+    --result-meta-color: currentColor;
+    color: var(--result-meta-color);
+  }
+
   .result__meta--overdue {
-    color: var(--status-overdue);
+    --result-meta-color: var(--status-overdue);
   }
 
   .result__meta--primary {
-    color: var(--primary-text);
+    --result-meta-color: var(--primary-text);
   }
 
   .result__meta--neutral {
-    color: var(--text-secondary);
+    --result-meta-color: var(--text-secondary);
   }
 
   /* ───────── Suggestions (empty query) ───────── */
@@ -307,18 +317,18 @@
   }
 
   .tile__icon--overdue {
-    background: var(--status-overdue-soft);
-    color: var(--status-overdue);
+    --search-icon-bg: var(--status-overdue-soft);
+    --search-icon-color: var(--status-overdue);
   }
 
   .tile__icon--deadline {
-    background: var(--status-deadline-soft);
-    color: var(--status-deadline);
+    --search-icon-bg: var(--status-deadline-soft);
+    --search-icon-color: var(--status-deadline);
   }
 
   .tile__icon--resit {
-    background: var(--status-resit-soft);
-    color: var(--status-resit);
+    --search-icon-bg: var(--status-resit-soft);
+    --search-icon-color: var(--status-resit);
   }
 
   .tile__text {

@@ -49,10 +49,11 @@
     }
   }
 
+  /* Overrides a variable of .icon-button (IconButton.css). */
   .icon-button:disabled {
     opacity: var(--opacity-40);
     cursor: default;
-    box-shadow: none;
+    --icon-button-shadow: none;
   }
 
   /* Segmented switch: native radios, styled with :has(). */
@@ -65,9 +66,15 @@
   }
 
   .switch label {
+    --switch-bg: transparent;
+    --switch-color: currentColor;
+    --switch-shadow: none;
     padding: var(--space-100) var(--space-200);
     border-radius: var(--radius-round);
     cursor: pointer;
+    background: var(--switch-bg);
+    color: var(--switch-color);
+    box-shadow: var(--switch-shadow);
     transition:
       background-color 0.2s ease,
       color 0.2s ease,
@@ -75,12 +82,12 @@
   }
 
   .switch label:hover {
-    box-shadow: var(--hover-border);
+    --switch-shadow: var(--hover-border);
   }
 
   .switch label:has(input:checked) {
-    background: var(--text-primary);
-    color: var(--bg-card);
+    --switch-bg: var(--text-primary);
+    --switch-color: var(--bg-card);
   }
 
   .switch label:has(input:focus-visible) {
@@ -96,6 +103,8 @@
   }
 
   .planner__legend li {
+    --planner-legend-bg: var(--bg-soft);
+    --planner-legend-border: 0.0625rem solid var(--line-strong);
     display: flex;
     align-items: center;
     gap: var(--space-100);
@@ -106,23 +115,23 @@
     inline-size: 0.75rem;
     block-size: 0.75rem;
     border-radius: 0.25rem;
-    background: var(--bg-soft);
-    border: 0.0625rem solid var(--line-strong);
+    background: var(--planner-legend-bg);
+    border: var(--planner-legend-border);
   }
 
-  .planner__legend [data-kind='planned']::before {
-    background: var(--bg-card);
-    border: 0.09375rem dashed var(--text-primary);
+  .planner__legend [data-kind='planned'] {
+    --planner-legend-bg: var(--bg-card);
+    --planner-legend-border: 0.09375rem dashed var(--text-primary);
   }
 
-  .planner__legend [data-kind='done']::before {
-    background: var(--primary-soft);
-    border-color: var(--primary-soft);
+  .planner__legend [data-kind='done'] {
+    --planner-legend-bg: var(--primary-soft);
+    --planner-legend-border: 0.0625rem solid var(--primary-soft);
   }
 
-  .planner__legend [data-kind='deadline']::before {
-    background: var(--status-deadline-soft);
-    border-color: var(--status-deadline);
+  .planner__legend [data-kind='deadline'] {
+    --planner-legend-bg: var(--status-deadline-soft);
+    --planner-legend-border: 0.0625rem solid var(--status-deadline);
   }
 
   .planner__hint {
@@ -158,13 +167,16 @@
   }
 
   .remove-button {
+    --remove-button-bg: transparent;
+    --remove-button-color: var(--text-secondary);
     display: grid;
     flex: none;
     place-items: center;
     inline-size: 1.5rem;
     block-size: 1.5rem;
     border-radius: var(--radius-round);
-    color: var(--text-secondary);
+    color: var(--remove-button-color);
+    background: var(--remove-button-bg);
     transition:
       background-color 0.15s ease,
       color 0.15s ease,
@@ -172,8 +184,8 @@
   }
 
   .remove-button:hover {
-    background: var(--status-overdue-soft);
-    color: var(--status-overdue);
+    --remove-button-bg: var(--status-overdue-soft);
+    --remove-button-color: var(--status-overdue);
   }
 
   .remove-button:active {
@@ -219,40 +231,47 @@
   }
 
   .pill {
+    --pill-bg: var(--bg-soft);
+    --pill-color: currentColor;
+    --pill-shadow: none;
     display: flex;
     align-items: center;
     justify-content: center;
     gap: var(--space-100);
     padding: var(--space-100) var(--space-150);
     border-radius: var(--radius-round);
-    background: var(--bg-soft);
+    background: var(--pill-bg);
     cursor: pointer;
+    color: var(--pill-color);
+    box-shadow: var(--pill-shadow);
     transition: box-shadow 0.15s ease;
   }
 
   .pill:hover {
-    box-shadow: var(--hover-border);
+    --pill-shadow: var(--hover-border);
   }
 
   .pill:active {
-    background: var(--primary-soft);
-    color: var(--primary-text);
+    --pill-bg: var(--primary-soft);
+    --pill-color: var(--primary-text);
   }
 
   /* One border at a time: the focus ring replaces the hover border. */
   .pill:focus-visible,
   .switch label:has(input:focus-visible) {
-    box-shadow: none;
+    --pill-shadow: none;
+    --switch-shadow: none;
   }
 
   .unplanned .pill {
     margin-block-start: var(--space-050);
-    background: var(--bg-card);
+    --pill-bg: var(--bg-card);
   }
 
   .own-task summary {
+    --pill-color: var(--text-secondary);
     list-style: none;
-    color: var(--text-secondary);
+    color: var(--pill-color);
   }
 
   .own-task summary::-webkit-details-marker {
@@ -312,11 +331,13 @@
   }
 
   .month td {
+    --month-day-bg: transparent;
     block-size: 6rem;
     padding: var(--space-050);
     border: 0.0625rem solid var(--line);
     vertical-align: top;
     overflow-wrap: anywhere;
+    background: var(--month-day-bg);
   }
 
   .month td > span {
@@ -325,7 +346,7 @@
   }
 
   .month td[data-today='true'] {
-    background: var(--primary-soft);
+    --month-day-bg: var(--primary-soft);
   }
 
   .month__blocks {
@@ -363,7 +384,7 @@
   }
 
   .block-dialog::backdrop {
-    background: rgb(0 0 0 / 0.4);
+    background: var(--backdrop);
   }
 
   .block-dialog form,

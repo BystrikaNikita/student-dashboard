@@ -20,6 +20,12 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* Always on its own line: if the text only wrapped for some bars, the chart
+     would move away from under the pointer and the block would keep jumping. */
+  .study-time__figure span {
+    flex-basis: 100%;
+  }
+
   .chart {
     inline-size: 100%;
     block-size: 5rem;
@@ -66,12 +72,13 @@
   }
 
   .chart__done {
-    fill: var(--chart-done);
+    --chart-done-fill: var(--chart-done);
+    fill: var(--chart-done-fill);
     rx: 0.25rem;
   }
 
   .chart__slot:is([data-selected], :focus-visible) .chart__done {
-    fill: var(--primary-hover);
+    --chart-done-fill: var(--primary-hover);
   }
 
   .chart__zero {
@@ -81,13 +88,14 @@
   }
 
   .chart text {
-    fill: var(--text-meta-aa);
+    --chart-label-fill: var(--text-meta-aa);
+    fill: var(--chart-label-fill);
     font-size: var(--type-small-size);
     text-anchor: middle;
   }
 
   .chart__slot[data-current] text {
-    fill: var(--text-primary);
+    --chart-label-fill: var(--text-primary);
     font-weight: 600;
   }
 
@@ -99,6 +107,7 @@
   }
 
   .legend li {
+    --legend-color: var(--primary);
     display: flex;
     align-items: center;
     gap: var(--space-100);
@@ -109,11 +118,14 @@
     inline-size: 0.5rem;
     block-size: 0.5rem;
     border-radius: var(--radius-round);
-    background: var(--legend-color, var(--primary));
+    background: var(--legend-color);
+  }
+
+  .legend [data-kind='planned'] {
+    --legend-color: var(--primary-soft);
   }
 
   .legend [data-kind='planned']::before {
-    background: var(--primary-soft);
     border: 0.09375rem dashed var(--primary);
     inline-size: 0.625rem;
     block-size: 0.625rem;
