@@ -30,55 +30,6 @@
     --profile-button-color: var(--primary-text);
   }
 
-  /* Only shown in the mobile tab bar. */
-  .profile__label {
-    display: none;
-  }
-
-  /* Mobile: the avatar is the fifth item of the bottom tab bar. */
-  @media (max-width: 48rem) {
-    .profile {
-      position: fixed;
-      inset: auto var(--space-100) var(--space-100) auto;
-      z-index: 21;
-      inline-size: calc((100% - 2 * var(--space-100)) / 5);
-    }
-
-    .profile__button {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--space-025);
-      inline-size: 100%;
-      block-size: auto;
-      padding: var(--space-100) var(--space-025);
-      border-radius: var(--radius-medium);
-      --profile-button-color: var(--text-secondary);
-      font-size: var(--type-small-size);
-      font-weight: 500;
-    }
-
-    .profile__initial {
-      display: grid;
-      place-items: center;
-      inline-size: 1.25rem;
-      block-size: 1.25rem;
-      border-radius: var(--radius-round);
-      background: var(--primary-soft);
-      color: var(--primary-text);
-    }
-
-    .profile__label {
-      display: block;
-    }
-
-    /* Opens upwards from the tab bar. */
-    .profile__panel {
-      position-area: top span-left;
-      margin-block: 0 var(--space-150);
-    }
-  }
-
   .profile__user {
     display: flex;
     flex-direction: column;

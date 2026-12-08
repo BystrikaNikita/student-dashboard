@@ -28,6 +28,13 @@
     color: var(--text-meta-aa);
   }
 
+  /* The mobile design has no search button. */
+  @media (max-width: 48rem) {
+    .search-field {
+      display: none;
+    }
+  }
+
   .key {
     --key-bg: var(--bg-soft);
     padding: var(--space-025) 0.375rem;

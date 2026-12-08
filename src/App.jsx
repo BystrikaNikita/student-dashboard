@@ -117,21 +117,21 @@ function App() {
               <h1 className="type-h1">{heading.title}</h1>
             </div>
           </div>
+          {active === 'statistics' && (
+            <select
+              className="app__range type-small-medium"
+              aria-label="Periode"
+              value={rangeId}
+              onChange={(e) => setRangeId(e.target.value)}
+            >
+              {ranges.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.label}
+                </option>
+              ))}
+            </select>
+          )}
           <div className="app__top-actions">
-            {active === 'statistics' && (
-              <select
-                className="app__range type-small-medium"
-                aria-label="Periode"
-                value={rangeId}
-                onChange={(e) => setRangeId(e.target.value)}
-              >
-                {ranges.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.label}
-                  </option>
-                ))}
-              </select>
-            )}
             <Timer timer={timer} />
             <Search
               index={searchIndex}

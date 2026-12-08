@@ -18,8 +18,7 @@ export default function ProfileMenu({ user, onLogout }) {
         popoverTarget={id}
         aria-label={`Profielmenu van ${user.name}`}
       >
-        <span className="profile__initial">{initial}</span>
-        <span className="profile__label">Profiel</span>
+        {initial}
       </button>
 
       <div

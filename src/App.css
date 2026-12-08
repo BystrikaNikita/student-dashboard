@@ -59,6 +59,8 @@
 
   /* Period of the statistics page, as in the design next to the timer. */
   .app__range {
+    /* Stays next to the buttons on the right. */
+    margin-inline-start: auto;
     /* As wide as the chosen period, not as the longest option. */
     field-sizing: content;
     block-size: 2.75rem;
@@ -159,9 +161,7 @@
       view-transition-name: none;
     }
 
-    .app__long,
-    .app .search-field__text,
-    .app .search-field .key {
+    .app__long {
       position: absolute;
       inline-size: 0.0625rem;
       block-size: 0.0625rem;
@@ -170,25 +170,41 @@
       white-space: nowrap;
     }
 
-    /* Own row under the title: period on the left, buttons on the right. */
+    /* Title on the left, buttons on the same level on the right. The buttons
+       are their own row, pulled over the title with a negative margin, so
+       they can stick without the title. */
+    .app__content {
+      --topbar-block-size: 5.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app__topbar {
+      display: contents;
+    }
+
+    .app__heading {
+      min-block-size: var(--topbar-block-size);
+      padding: var(--space-200) var(--page-margin);
+      /* Room for the three buttons. */
+      padding-inline-end: calc(var(--page-margin) + 10rem);
+    }
+
     .app__top-actions {
-      justify-content: flex-end;
-      inline-size: 100%;
+      order: -1;
+      align-self: flex-end;
+      position: relative;
+      /* Above the fixed timer and tab bar, like the panels it opens. */
+      z-index: 21;
       gap: var(--space-100);
+      block-size: var(--topbar-block-size);
+      margin-block-end: calc(-1 * var(--topbar-block-size));
+      padding-inline-end: var(--page-margin);
     }
 
-    /* The period shrinks a little before a button wraps to a new line. */
     .app__range {
-      flex: 1 1 0;
-      min-inline-size: 6rem;
-      max-inline-size: max-content;
-      margin-inline-end: auto;
-    }
-
-    .app .search-field {
-      justify-content: center;
-      inline-size: 2.75rem;
-      padding: 0;
+      align-self: flex-start;
+      margin: 0 var(--page-margin) var(--space-200);
     }
 
     .app > .sidebar {
@@ -199,10 +215,6 @@
       min-block-size: 0;
       block-size: auto;
       padding: var(--space-100);
-      /* Room for the profile button, the fifth tab (ProfileMenu.css) */
-      padding-inline-end: calc(
-        var(--space-100) + (100% - 2 * var(--space-100)) / 5
-      );
       border-block-start: 0.0625rem solid var(--line);
     }
 
@@ -266,30 +278,12 @@
         scroll-padding-block-start: 5rem;
       }
 
-      /* Without its own box the header can't limit how long the row sticks. */
-      .app__topbar {
-        display: contents;
-      }
-
-      .app__heading {
-        padding: var(--space-200) var(--page-margin) var(--space-050);
-      }
-
       /* Moved with the inset, not with translate: a transform would drag the
-         fixed timer and profile button along. */
+         fixed timer along. */
       .app__top-actions {
         position: sticky;
-        inset-block-start: -5rem;
-        /* Same layer as the profile button, which sits on top of the tab bar. */
-        z-index: 21;
-        padding: var(--space-100) var(--page-margin) var(--space-200);
-        /* See-through row: taps between the buttons reach the page below. */
-        pointer-events: none;
+        inset-block-start: -6rem;
         transition: inset-block-start 0.25s ease;
-      }
-
-      .app__top-actions > * {
-        pointer-events: auto;
       }
 
       .app__top-actions:focus-within {
@@ -299,6 +293,15 @@
       @container scroll-state(scrolled: top) {
         .app__top-actions {
           inset-block-start: 0;
+        }
+      }
+
+      /* Away from the page top the buttons float over cards in their own
+         colour: a thin edge keeps them apart from what's underneath. */
+      @container scroll-state(scrollable: top) {
+        .app__top-actions
+          :is(.theme-button, .notifications__button, .profile__button) {
+          border: 0.0625rem solid var(--line-strong);
         }
       }
     }
