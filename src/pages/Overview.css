@@ -68,11 +68,6 @@
     border-block-start: 0.0625rem solid var(--line);
   }
 
-  .modules__meta {
-    margin-inline-end: auto;
-    color: var(--text-meta-aa);
-  }
-
   .modules__link {
     display: inline-flex;
     align-items: center;

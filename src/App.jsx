@@ -26,8 +26,9 @@ import CalendarPage from './pages/CalendarPage'
 import ModulePage from './pages/ModulePage'
 import Overview from './pages/Overview'
 import StatisticsPage from './pages/StatisticsPage'
-import Styleguide from './pages/Styleguide'
 import './App.css'
+
+const behind = dashboardModules.filter((m) => m.status === 'behind').length
 
 const HEADINGS = {
   overview: {
@@ -38,7 +39,10 @@ const HEADINGS = {
       </>
     ),
   },
-  modules: { title: 'Mijn modules' },
+  modules: {
+    eyebrow: `30 sp dit jaar · ${behind} lopen achter`,
+    title: 'Mijn modules',
+  },
   calendar: {
     eyebrow: 'Week 10 · 16 – 22 november 2026',
     title: 'Kalender',
@@ -69,8 +73,6 @@ function App() {
       moduleDetails[slug]?.name ?? PAGE_TITLES[page] ?? PAGE_TITLES.overview
     document.title = `${name} · Studieplan`
   }, [route])
-
-  if (route === 'styleguide') return <Styleguide />
 
   const [section, slug] = route.split('/')
   const active = section in HEADINGS ? section : 'overview'
@@ -190,10 +192,6 @@ function App() {
           )}
 
           {active === 'statistics' && <StatisticsPage rangeId={rangeId} />}
-
-          <a className="app__link type-small-medium" href="/styleguide">
-            Bekijk de style guide
-          </a>
         </main>
 
         <p id="no-page" popover="auto" className="demo-notice type-body">

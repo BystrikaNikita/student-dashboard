@@ -82,15 +82,6 @@
     color: var(--text-meta-aa);
   }
 
-  .app__link {
-    justify-self: start;
-    color: var(--primary-text);
-  }
-
-  .app__link:hover {
-    text-decoration: underline;
-  }
-
   .app__main {
     display: grid;
     gap: var(--section-space);
@@ -236,8 +227,11 @@
       flex-direction: column;
       justify-content: center;
       gap: var(--space-025);
-      padding: var(--space-100) var(--space-025);
+      /* A bit more on top: the text line has more empty space below the
+         letters than the icon has above it, so equal padding looks too high. */
+      padding: 0.6875rem var(--space-025) 0.5625rem;
       font-size: var(--type-small-size);
+      line-height: 1rem;
     }
 
     .app .sidebar__item > span {
