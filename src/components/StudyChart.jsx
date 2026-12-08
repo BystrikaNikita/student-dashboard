@@ -52,11 +52,6 @@ export default function StudyChart({ periods }) {
         <strong className="type-figure">
           {formatHours(detail ? detail.done : done)}
         </strong>
-        <span className="type-small">
-          {detail
-            ? `${detail.name} · van ${formatHours(detail.planned)} gepland`
-            : `van ${formatHours(planned)} gepland · ${Math.round((done / planned) * 100)}%`}
-        </span>
       </p>
 
       {/* Leaving is handled on the whole chart, so the gaps between two slots
@@ -125,8 +120,12 @@ export default function StudyChart({ periods }) {
       </svg>
 
       <ul className="legend type-small">
-        <li data-kind="done">Gedaan · {formatHours(done)}</li>
-        <li data-kind="planned">Gepland · {formatHours(planned)}</li>
+        <li data-kind="done">
+          Gedaan · {formatHours(detail ? detail.done : done)}
+        </li>
+        <li data-kind="planned">
+          Gepland · {formatHours(detail ? detail.planned : planned)}
+        </li>
       </ul>
 
       <table className="visually-hidden">

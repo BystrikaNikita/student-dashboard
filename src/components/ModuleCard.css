@@ -44,6 +44,11 @@
     z-index: 1;
   }
 
+  /* Overrides a variable of .icon-button (IconButton.css). */
+  .module-card .icon-button--soft:not(:active) {
+    --icon-button-bg: var(--bg-card);
+  }
+
   .module-card__title {
     display: grid;
     gap: var(--space-025);
@@ -91,18 +96,24 @@
   }
 
   .module-card__percent {
+    --module-card-percent-color: currentColor;
     position: relative; /* above the stretched link, so the tooltip works */
     display: flex;
     align-items: center;
     gap: var(--space-050);
+    color: var(--module-card-percent-color);
   }
 
-  .module-card--behind .module-card__percent svg {
-    color: var(--status-overdue);
+  .module-card__percent svg {
+    color: var(--module-card-percent-icon-color, currentColor);
+  }
+
+  .module-card--behind .module-card__percent {
+    --module-card-percent-icon-color: var(--status-overdue);
   }
 
   .module-card--almost-done .module-card__percent {
-    color: var(--status-on-track);
+    --module-card-percent-color: var(--status-on-track);
   }
 
   .module-card__divider {
@@ -136,10 +147,11 @@
   }
 
   .module-card__date {
-    color: var(--text-secondary);
+    --module-card-date-color: var(--text-secondary);
+    color: var(--module-card-date-color);
   }
 
   .module-card__date--overdue {
-    color: var(--status-overdue);
+    --module-card-date-color: var(--status-overdue);
   }
 }

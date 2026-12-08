@@ -34,13 +34,14 @@
   }
 
   .day-chart text {
-    fill: var(--text-meta-aa);
+    --day-chart-label-fill: var(--text-meta-aa);
+    fill: var(--day-chart-label-fill);
     font-size: var(--type-small-size);
     text-anchor: middle;
   }
 
   .day-chart [data-today] text {
-    fill: var(--text-primary);
+    --day-chart-label-fill: var(--text-primary);
     font-weight: 600;
   }
 }

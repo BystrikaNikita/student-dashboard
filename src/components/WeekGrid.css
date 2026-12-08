@@ -34,11 +34,24 @@
     color: var(--text-meta-aa);
   }
 
+  .week__date {
+    --week-date-bg: transparent;
+    --week-date-color: currentColor;
+  }
+
+  .week__date[data-today='true'] {
+    --week-date-bg: var(--text-primary);
+    --week-date-color: var(--bg-card);
+  }
+
+  .week__date .type-body-strong {
+    background: var(--week-date-bg);
+    color: var(--week-date-color);
+  }
+
   .week__date[data-today='true'] .type-body-strong {
     padding-inline: var(--space-100);
     border-radius: var(--radius-round);
-    background: var(--text-primary);
-    color: var(--bg-card);
   }
 
   .week__deadlines,
@@ -48,36 +61,43 @@
   }
 
   .week__deadline {
+    --week-deadline-bg: var(--status-deadline-soft);
+    --week-deadline-color: var(--status-deadline);
     overflow: hidden;
     padding: var(--space-050) var(--space-100);
     border-radius: var(--radius-round);
-    background: var(--status-deadline-soft);
-    color: var(--status-deadline);
+    background: var(--week-deadline-bg);
+    color: var(--week-deadline-color);
     white-space: nowrap;
     text-overflow: ellipsis;
   }
 
   .week__deadline[data-kind='resit'] {
-    background: var(--status-resit-soft);
-    color: var(--status-resit);
+    --week-deadline-bg: var(--status-resit-soft);
+    --week-deadline-color: var(--status-resit);
   }
 
   .week__deadline[data-kind='overdue'] {
-    background: var(--status-overdue-soft);
-    color: var(--status-overdue);
+    --week-deadline-bg: var(--status-overdue-soft);
+    --week-deadline-color: var(--status-overdue);
   }
 
   .event {
+    --event-bg: var(--bg-soft);
+    --event-border: 0.09375rem solid transparent;
+    --event-border-top: var(--event-border);
+    --event-color: var(--text-secondary);
     position: relative;
     display: flex;
     flex-direction: column;
     min-block-size: 0;
     overflow: hidden;
     padding: var(--space-100);
-    border: 0.09375rem solid transparent;
+    border: var(--event-border);
+    border-block-start: var(--event-border-top);
     border-radius: var(--radius-default);
-    background: var(--bg-soft);
-    color: var(--text-secondary);
+    background: var(--event-bg);
+    color: var(--event-color);
     overflow-wrap: break-word;
     hyphens: auto;
   }
@@ -104,19 +124,19 @@
   }
 
   .event[data-kind='done'] {
-    background: var(--primary-soft);
-    color: var(--text-primary);
+    --event-bg: var(--primary-soft);
+    --event-color: var(--text-primary);
   }
 
   .event[data-kind='planned'] {
-    background: var(--bg-card);
-    border: 0.09375rem dashed var(--text-primary);
+    --event-bg: var(--bg-card);
+    --event-border: 0.09375rem dashed var(--text-primary);
   }
 
   .event[data-kind='running'] {
-    background: var(--bg-card);
-    border-block-start: 0.125rem solid var(--status-overdue);
-    color: var(--text-primary);
+    --event-bg: var(--bg-card);
+    --event-border-top: 0.125rem solid var(--status-overdue);
+    --event-color: var(--text-primary);
   }
 
   .week__now {

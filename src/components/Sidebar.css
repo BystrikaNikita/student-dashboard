@@ -41,9 +41,12 @@
     transition: opacity 0.2s ease;
   }
 
-  .sidebar[data-collapsed='true'] .sidebar__name,
-  .sidebar[data-collapsed='true'] .sidebar__item > span {
-    opacity: 0;
+  /* Desktop only: the mobile tab bar always shows its labels. */
+  @media (width > 48rem) {
+    .sidebar[data-collapsed='true'] .sidebar__name,
+    .sidebar[data-collapsed='true'] .sidebar__item > span {
+      opacity: 0;
+    }
   }
 
   .sidebar__list {
@@ -53,6 +56,8 @@
   }
 
   .sidebar__item {
+    --sidebar-item-bg: transparent;
+    --sidebar-item-color: var(--text-secondary);
     display: flex;
     align-items: center;
     gap: var(--space-150);
@@ -60,7 +65,8 @@
     padding-inline: var(--space-150) var(--space-200);
     overflow: clip;
     border-radius: var(--radius-medium);
-    color: var(--text-secondary);
+    color: var(--sidebar-item-color);
+    background: var(--sidebar-item-bg);
     transition:
       background-color 0.15s ease,
       color 0.15s ease;
@@ -73,13 +79,13 @@
   }
 
   .sidebar__item:hover {
-    background: var(--bg-soft);
-    color: var(--text-primary);
+    --sidebar-item-bg: var(--bg-soft);
+    --sidebar-item-color: var(--text-primary);
   }
 
   .sidebar__item[aria-current='page'] {
-    background: var(--bg-hero);
-    color: var(--text-on-dark);
+    --sidebar-item-bg: var(--bg-hero);
+    --sidebar-item-color: var(--text-on-dark);
   }
 
   /* ───────── Sidebar edge: 2rem hit area, line + button on hover ───────── */
@@ -92,16 +98,19 @@
   }
 
   .sidebar__edge::before {
+    --sidebar-edge-line-bg: var(--line);
     content: '';
     position: absolute;
     inset-block: 0;
     inset-inline-start: calc(50% - 0.03125rem);
     inline-size: 0.0625rem;
-    background: var(--line);
+    background: var(--sidebar-edge-line-bg);
     transition: background-color 0.15s ease;
   }
 
   .sidebar__edge-button {
+    --sidebar-edge-button-bg: var(--bg-soft);
+    --sidebar-edge-button-color: var(--text-primary);
     position: absolute;
     /* Exactly on the line; same vertical centre as the back button in the
        top bar. */
@@ -113,8 +122,8 @@
     inline-size: 2rem;
     block-size: 2rem;
     border-radius: var(--radius-round);
-    background: var(--bg-soft);
-    color: var(--text-primary);
+    background: var(--sidebar-edge-button-bg);
+    color: var(--sidebar-edge-button-color);
     opacity: 0;
     transition:
       opacity 0.15s ease,
@@ -136,7 +145,7 @@
   }
 
   .sidebar__edge:is(:hover, :focus-visible)::before {
-    background: var(--primary);
+    --sidebar-edge-line-bg: var(--primary);
   }
 
   .sidebar__edge:is(:hover, :focus-visible) .sidebar__edge-button {
@@ -155,8 +164,8 @@
 
   .sidebar__edge-button:hover,
   .sidebar__edge:hover .sidebar__edge-button {
-    background: var(--primary);
-    color: var(--text-on-dark);
+    --sidebar-edge-button-bg: var(--primary);
+    --sidebar-edge-button-color: var(--text-on-dark);
   }
 
   /* No hover (touch): the edge button is always visible. */

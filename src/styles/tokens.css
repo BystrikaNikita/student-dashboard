@@ -255,6 +255,10 @@
       light-dark(rgb(23 22 26 / 0.18), rgb(0 0 0 / 0.6));
 
     /* Hover: primary inner border, the element does not shift */
+    --shadow-raised: 0 0.0625rem 0.1875rem rgb(23 22 26 / 0.15);
+    --shadow-pressed: inset 0 0.125rem 0.25rem rgb(0 0 0 / 0.22);
+    --backdrop: rgb(0 0 0 / 0.4);
+
     --hover-border: inset 0 0 0 0.09375rem var(--primary);
 
     /* ───────── 3 · Size tokens (desktop) ───────── */

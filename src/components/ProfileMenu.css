@@ -4,30 +4,33 @@
   }
 
   .profile__button {
+    --profile-button-bg: var(--bg-card);
+    --profile-button-color: var(--primary-text);
+    --profile-button-shadow: none;
     display: inline-grid;
     place-items: center;
     inline-size: 2.75rem;
     block-size: 2.75rem;
     border-radius: var(--radius-round);
-    background: var(--bg-card);
-    color: var(--primary-text);
+    background: var(--profile-button-bg);
+    color: var(--profile-button-color);
+    box-shadow: var(--profile-button-shadow);
     transition:
       background-color 0.15s ease,
       color 0.15s ease,
       box-shadow 0.15s ease;
   }
 
-  .profile__button:hover {
-    box-shadow: var(--hover-border);
+  /* Not on touch screens, where hover sticks after a tap. */
+  @media (hover: hover) {
+    .profile__button:hover {
+      --profile-button-shadow: var(--hover-border);
+    }
   }
 
   .profile__button:has(+ :popover-open) {
-    background: var(--primary-soft);
-    color: var(--primary-text);
-  }
-
-  .profile__panel {
-    --panel-width: 17.5rem;
+    --profile-button-bg: var(--primary-soft);
+    --profile-button-color: var(--primary-text);
   }
 
   .profile__user {
@@ -60,6 +63,8 @@
   }
 
   .profile__item {
+    --profile-item-bg: transparent;
+    --profile-item-color: currentColor;
     display: flex;
     align-items: center;
     gap: var(--space-150);
@@ -67,18 +72,20 @@
     padding: 0.625rem var(--space-150);
     border-radius: 0.625rem;
     text-align: start;
+    background: var(--profile-item-bg);
+    color: var(--profile-item-color);
     transition: background-color 0.15s ease;
   }
 
   .profile__item:hover {
-    background: var(--bg-soft);
+    --profile-item-bg: var(--bg-soft);
   }
 
   .profile__item--danger {
-    color: var(--status-overdue);
+    --profile-item-color: var(--status-overdue);
   }
 
   .profile__item--danger:hover {
-    background: var(--status-overdue-soft);
+    --profile-item-bg: var(--status-overdue-soft);
   }
 }

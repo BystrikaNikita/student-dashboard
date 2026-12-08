@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import Button from '../components/Button'
 import DayChart from '../components/DayChart'
 import FocusTimer from '../components/FocusTimer'
@@ -17,6 +18,7 @@ export default function ModulePage({
   onAddTask,
 }) {
   const { name, credits, behind, week } = details
+  const ownTaskRef = useRef(null)
   const norm = credits * HOURS_PER_CREDIT
   const percent = Math.round((details.hoursDone / norm) * 100)
   const planned = week.reduce((sum, d) => sum + d.planned, 0)
@@ -39,7 +41,7 @@ export default function ModulePage({
       due: 'geen datum',
     })
     form.reset()
-    form.closest('details').open = false
+    ownTaskRef.current.open = false
   }
 
   return (
@@ -158,19 +160,16 @@ export default function ModulePage({
               {tasks.length} {tasks.length === 1 ? 'taak' : 'taken'}
               {details.work && ` · ${details.work}`}
             </p>
-            <details className="module-tasks__own">
+            <details ref={ownTaskRef} className="module-tasks__own">
               <summary className="type-small-medium">
                 <Icon name="plus" size={16} />
                 Eigen taak
               </summary>
               <form onSubmit={addTask}>
-                <input
-                  className="type-body"
-                  name="task"
-                  aria-label="Naam van de taak"
-                  placeholder="Naam van de taak"
-                  required
-                />
+                <label className="type-small-medium">
+                  Naam van de taak
+                  <input className="type-body" name="task" required />
+                </label>
                 <Button type="submit">Toevoegen</Button>
               </form>
             </details>

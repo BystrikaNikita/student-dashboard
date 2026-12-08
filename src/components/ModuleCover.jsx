@@ -12,7 +12,7 @@ const MODULE_COLOR = {
 
 /*
  * The illustrations are inline SVG (from Figma) with CSS variables instead of
- * fixed colours, so they change with the theme:
+ * fixed colours:
  *   --cover-color  module colour (fills and lines)
  *   --cover-paper  surfaces (bg/card)
  */

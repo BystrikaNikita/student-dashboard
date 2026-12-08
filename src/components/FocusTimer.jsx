@@ -41,9 +41,6 @@ export default function FocusTimer({ module, tasks, timer }) {
               ? 'Gepauzeerd'
               : 'Niet gestart'}
         </p>
-        <p className="type-small focus-timer__soft focus-timer__note">
-          Elke sessie telt mee in Statistiek
-        </p>
       </div>
 
       <div className="focus-timer__pick">

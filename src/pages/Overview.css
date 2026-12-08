@@ -39,7 +39,6 @@
   }
   .modules {
     grid-area: modules;
-    container: modules / inline-size;
   }
 
   .panel {
@@ -69,11 +68,6 @@
     border-block-start: 0.0625rem solid var(--line);
   }
 
-  .modules__meta {
-    margin-inline-end: auto;
-    color: var(--text-meta-aa);
-  }
-
   .modules__link {
     display: inline-flex;
     align-items: center;
@@ -93,22 +87,6 @@
 
   .modules__grid > li {
     display: grid;
-  }
-
-  /* Narrow: modules as a horizontal carousel with native scroll snapping. */
-  @container modules (max-width: 30rem) {
-    .modules__grid {
-      grid-auto-flow: column;
-      grid-template-columns: none;
-      grid-auto-columns: 85%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-block-end: var(--space-100);
-    }
-
-    .modules__grid > li {
-      scroll-snap-align: start;
-    }
   }
 
   @media (max-width: 48rem) {

@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import Button from '../components/Button'
 import Icon from '../components/Icon'
 import IconButton from '../components/IconButton'
@@ -46,6 +46,7 @@ export default function CalendarPage({
 }) {
   const id = useId()
   const dialogRef = useRef(null)
+  const ownTaskRef = useRef(null)
   const [week, setWeek] = useState(baseWeek.number)
   const [view, setView] = useState('week')
   const [draft, setDraft] = useState({ title: '', taskId: null })
@@ -54,10 +55,14 @@ export default function CalendarPage({
   const [removed, setRemoved] = useState(null)
   const [focusId, setFocusId] = useState(null)
 
-  // After "undo", put keyboard focus back on the restored item
-  useEffect(() => {
-    if (focusId) document.getElementById(`remove-${focusId}`)?.focus()
-  }, [focusId, blocks, unplanned])
+  // After "undo", put keyboard focus back on the restored item (once).
+  const restoreFocus = (itemId) =>
+    itemId === focusId
+      ? (el) => {
+          el?.focus()
+          setFocusId(null)
+        }
+      : undefined
 
   const eventsOn = (day) => [
     ...timetable
@@ -162,7 +167,7 @@ export default function CalendarPage({
       { id: crypto.randomUUID(), title, detail: 'Eigen taak' },
     ])
     form.reset()
-    form.closest('details').open = false
+    ownTaskRef.current.open = false
   }
 
   // Weeks 8 – 12 cover 2 November to 6 December 2026
@@ -233,7 +238,12 @@ export default function CalendarPage({
 
         <div className="week-container">
           {view === 'week' ? (
-            <WeekGrid days={days} now={now} onRemove={removeBlock} />
+            <WeekGrid
+              days={days}
+              now={now}
+              onRemove={removeBlock}
+              removeRef={restoreFocus}
+            />
           ) : (
             <table className="month type-small">
               <caption className="visually-hidden">November 2026</caption>
@@ -317,7 +327,7 @@ export default function CalendarPage({
                   <p className="type-body-strong">{t.title}</p>
                   <button
                     type="button"
-                    id={`remove-${t.id}`}
+                    ref={restoreFocus(t.id)}
                     className="remove-button"
                     aria-label={`Verwijderen: ${t.title}`}
                     onClick={() => removeTask(t)}
@@ -338,19 +348,16 @@ export default function CalendarPage({
               </li>
             ))}
           </ul>
-          <details className="own-task">
+          <details ref={ownTaskRef} className="own-task">
             <summary className="pill type-body-medium">
               <Icon name="plus" size={20} />
               Eigen taak
             </summary>
             <form onSubmit={addTask}>
-              <input
-                className="field type-body"
-                name="task"
-                aria-label="Naam van de taak"
-                placeholder="Naam van de taak"
-                required
-              />
+              <label className="type-small-medium">
+                Naam van de taak
+                <input className="field type-body" name="task" required />
+              </label>
               <Button type="submit">Toevoegen</Button>
             </form>
           </details>

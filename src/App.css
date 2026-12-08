@@ -47,9 +47,10 @@
   }
 
   /* On the page background the soft button needs the card colour, like the
-     other top bar buttons. */
+     other top bar buttons.
+     Overrides a variable of .icon-button (IconButton.css). */
   .app__heading .icon-button:not(:active) {
-    background: var(--bg-card);
+    --icon-button-bg: var(--bg-card);
   }
 
   .app__eyebrow a:hover {
@@ -58,6 +59,10 @@
 
   /* Period of the statistics page, as in the design next to the timer. */
   .app__range {
+    /* Stays next to the buttons on the right. */
+    margin-inline-start: auto;
+    /* As wide as the chosen period, not as the longest option. */
+    field-sizing: content;
     block-size: 2.75rem;
     border: 0;
     border-radius: var(--radius-round);
@@ -75,15 +80,6 @@
 
   .app__eyebrow {
     color: var(--text-meta-aa);
-  }
-
-  .app__link {
-    justify-self: start;
-    color: var(--primary-text);
-  }
-
-  .app__link:hover {
-    text-decoration: underline;
   }
 
   .app__main {
@@ -148,9 +144,15 @@
       padding-block-end: 10rem;
     }
 
-    .app__long,
-    .app .search-field__text,
-    .app .search-field .key {
+    /* Named view transition parts are drawn above everything else, so while
+       animating, the tall page covered the fixed tab bar and timer. Mobile
+       uses the default cross-fade of the whole screen instead. */
+    .app__main,
+    .app .week-container {
+      view-transition-name: none;
+    }
+
+    .app__long {
       position: absolute;
       inline-size: 0.0625rem;
       block-size: 0.0625rem;
@@ -159,10 +161,41 @@
       white-space: nowrap;
     }
 
-    .app .search-field {
-      justify-content: center;
-      inline-size: 2.75rem;
-      padding: 0;
+    /* Title on the left, buttons on the same level on the right. The buttons
+       are their own row, pulled over the title with a negative margin, so
+       they can stick without the title. */
+    .app__content {
+      --topbar-block-size: 5.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .app__topbar {
+      display: contents;
+    }
+
+    .app__heading {
+      min-block-size: var(--topbar-block-size);
+      padding: var(--space-200) var(--page-margin);
+      /* Room for the three buttons. */
+      padding-inline-end: calc(var(--page-margin) + 10rem);
+    }
+
+    .app__top-actions {
+      order: -1;
+      align-self: flex-end;
+      position: relative;
+      /* Above the fixed timer and tab bar, like the panels it opens. */
+      z-index: 21;
+      gap: var(--space-100);
+      block-size: var(--topbar-block-size);
+      margin-block-end: calc(-1 * var(--topbar-block-size));
+      padding-inline-end: var(--page-margin);
+    }
+
+    .app__range {
+      align-self: flex-start;
+      margin: 0 var(--page-margin) var(--space-200);
     }
 
     .app > .sidebar {
@@ -194,12 +227,11 @@
       flex-direction: column;
       justify-content: center;
       gap: var(--space-025);
-      padding: var(--space-100) var(--space-025);
+      /* A bit more on top: the text line has more empty space below the
+         letters than the icon has above it, so equal padding looks too high. */
+      padding: 0.6875rem var(--space-025) 0.5625rem;
       font-size: var(--type-small-size);
-    }
-
-    .app .sidebar__item > span {
-      opacity: 1;
+      line-height: 1rem;
     }
 
     .app .timer {
@@ -222,6 +254,46 @@
 
     .app .timer__panel {
       inline-size: 100%;
+    }
+  }
+
+  /* Mobile: scrolling up a little brings the top bar buttons back. Pure CSS:
+     a scroll-state query knows in which direction the page was last scrolled.
+     Browsers without it simply scroll the buttons away with the page. */
+  @media (max-width: 48rem) {
+    @supports (container-type: scroll-state) {
+      html {
+        container-type: scroll-state;
+        /* Focused elements don't end up behind the buttons. */
+        scroll-padding-block-start: 5rem;
+      }
+
+      /* Moved with the inset, not with translate: a transform would drag the
+         fixed timer along. */
+      .app__top-actions {
+        position: sticky;
+        inset-block-start: -6rem;
+        transition: inset-block-start 0.25s ease;
+      }
+
+      .app__top-actions:focus-within {
+        inset-block-start: 0;
+      }
+
+      @container scroll-state(scrolled: top) {
+        .app__top-actions {
+          inset-block-start: 0;
+        }
+      }
+
+      /* Away from the page top the buttons float over cards in their own
+         colour: a thin edge keeps them apart from what's underneath. */
+      @container scroll-state(scrollable: top) {
+        .app__top-actions
+          :is(.theme-button, .notifications__button, .profile__button) {
+          border: 0.0625rem solid var(--line-strong);
+        }
+      }
     }
   }
 }

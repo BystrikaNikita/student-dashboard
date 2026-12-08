@@ -14,6 +14,7 @@ export const studyWeeks = [
 export const ranges = [
   { id: 'semester', label: 'Semester 1', weeks: 7 },
   { id: 'month', label: 'Laatste 4 weken', weeks: 4 },
+  { id: 'week', label: 'Deze week', weeks: 1 },
 ]
 
 export const keyFigures = {

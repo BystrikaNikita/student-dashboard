@@ -16,7 +16,7 @@
   }
 
   /* Taller bars than in the study chart, so more pairs: 40 of pathLength 100. */
-  .week-chart .chart__planned {
+  .week-chart .plan-bar > .chart__planned {
     stroke-dasharray: 1.25 1.25;
   }
 
@@ -25,18 +25,21 @@
     pointer-events: none;
   }
 
-  .week-chart__slot:hover .chart__done {
-    fill: var(--primary-hover);
+  /* Overrides variables of .chart (StudyChart.css) and .plan-bar (PlanBar.css). */
+  .week-chart__slot:is([data-selected], :focus-visible) .chart__done {
+    --chart-done-fill: var(--primary-hover);
+    --plan-bar-stroke: var(--primary-hover);
   }
 
   .week-chart text {
-    fill: var(--text-meta-aa);
+    --week-chart-label-fill: var(--text-meta-aa);
+    fill: var(--week-chart-label-fill);
     font-size: var(--type-small-size);
     text-anchor: middle;
   }
 
   .week-chart__slot[data-current] text {
-    fill: var(--text-primary);
+    --week-chart-label-fill: var(--text-primary);
     font-weight: 600;
   }
 }

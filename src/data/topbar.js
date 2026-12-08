@@ -1,8 +1,11 @@
 // Mock data for the top bar: notifications, user and search.
 
+const degree = 'Bachelor Digital Design'
+
 export const user = {
-  name: 'Nikita Bystrika',
-  program: 'Bachelor MCT · Jaar 2',
+  name: 'Sam Peeters',
+  degree,
+  program: `${degree} · Jaar 2`,
 }
 
 export const notifications = [
@@ -128,10 +131,4 @@ export const quickLinks = [
     icon: 'resit',
     tone: 'resit',
   },
-]
-
-export const searchModules = [
-  { name: 'Visual Design', credits: 3, percent: 50, status: 'behind' },
-  { name: 'Data & Statistiek', credits: 6, percent: 40, status: 'behind' },
-  { name: 'Interaction Design', credits: 6, percent: 90, status: 'on-track' },
 ]
