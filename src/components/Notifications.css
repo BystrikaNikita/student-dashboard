@@ -22,8 +22,11 @@
       box-shadow 0.15s ease;
   }
 
-  .notifications__button:hover {
-    --notifications-button-shadow: var(--hover-border);
+  /* Not on touch screens, where hover sticks after a tap. */
+  @media (hover: hover) {
+    .notifications__button:hover {
+      --notifications-button-shadow: var(--hover-border);
+    }
   }
 
   /* Open: soft primary fill; hovering adds the inner border. */

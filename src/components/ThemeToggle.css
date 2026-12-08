@@ -10,8 +10,11 @@
     transition: box-shadow 0.15s ease;
   }
 
-  .theme-button:hover {
-    box-shadow: var(--hover-border);
+  /* Not on touch screens, where hover sticks after a tap. */
+  @media (hover: hover) {
+    .theme-button:hover {
+      box-shadow: var(--hover-border);
+    }
   }
 
   .theme-button__icon {

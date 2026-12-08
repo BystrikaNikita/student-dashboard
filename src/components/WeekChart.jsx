@@ -10,15 +10,29 @@ const HEIGHT = 8 // rem, highest bar
  * the overview (done fills the planned outline). They are fixed slots keyed by
  * position, so switching the period moves and grows them with a CSS transition
  * on the SVG geometry. Hidden slots shrink away.
+ * Pointing at or focusing a bar selects it; the page shows its numbers.
  */
-export default function WeekChart({ slots, caption, unit }) {
+export default function WeekChart({
+  slots,
+  caption,
+  unit,
+  selected,
+  onSelect,
+}) {
   const max = Math.max(...slots.map((s) => Math.max(s.planned, s.done)))
   const visible = slots.filter((s) => s.shown)
   const slotWidth = 100 / visible.length
 
   return (
     <>
-      <svg className="week-chart" aria-hidden="true">
+      {/* Leaving is handled on the whole chart, so the gaps between two slots
+          keep the last one instead of flashing the average. */}
+      <svg
+        className="week-chart"
+        role="group"
+        aria-label={caption}
+        onPointerLeave={() => onSelect(null)}
+      >
         {slots.map((s, index) => {
           const i = visible.indexOf(s)
           const x = s.shown ? i * slotWidth : 0
@@ -34,13 +48,25 @@ export default function WeekChart({ slots, caption, unit }) {
           return (
             <g
               key={index}
-              className="week-chart__slot"
+              className="week-chart__slot chart__slot"
+              tabIndex={s.shown ? 0 : -1}
+              role={s.shown ? 'img' : undefined}
+              aria-hidden={s.shown ? undefined : true}
+              aria-label={`${s.name}: ${formatHours(s.done)} gedaan van ${formatHours(s.planned)} gepland`}
+              onPointerEnter={() => onSelect(index)}
+              onFocus={() => onSelect(index)}
+              onBlur={() => onSelect(null)}
+              data-selected={selected === index || undefined}
               data-current={s.current || undefined}
               data-hidden={!s.shown || undefined}
             >
-              <title>
-                {`${s.name}: ${formatHours(s.done)} gedaan van ${formatHours(s.planned)} gepland`}
-              </title>
+              {/* invisible hit area over the full height */}
+              <rect
+                className="chart__hit"
+                x={bar(0).x}
+                width={bar(0).width}
+                height="100%"
+              />
               <PlanBar
                 planned={bar(s.planned)}
                 done={bar(s.done)}

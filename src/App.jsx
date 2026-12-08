@@ -38,10 +38,7 @@ const HEADINGS = {
       </>
     ),
   },
-  modules: {
-    eyebrow: 'Bachelor MCT · 30 sp bezig dit academiejaar',
-    title: 'Mijn modules',
-  },
+  modules: { title: 'Mijn modules' },
   calendar: {
     eyebrow: 'Week 10 · 16 – 22 november 2026',
     title: 'Kalender',
@@ -113,7 +110,7 @@ function App() {
               />
             )}
             <div className="app__header">
-              <p className="type-small app__eyebrow">{eyebrow}</p>
+              {eyebrow && <p className="type-small app__eyebrow">{eyebrow}</p>}
               <h1 className="type-h1">{heading.title}</h1>
             </div>
           </div>

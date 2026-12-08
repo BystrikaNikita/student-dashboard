@@ -125,8 +125,12 @@ export default function StudyChart({ periods }) {
       </svg>
 
       <ul className="legend type-small">
-        <li data-kind="done">Gedaan · {formatHours(done)}</li>
-        <li data-kind="planned">Gepland · {formatHours(planned)}</li>
+        <li data-kind="done">
+          Gedaan · {formatHours(detail ? detail.done : done)}
+        </li>
+        <li data-kind="planned">
+          Gepland · {formatHours(detail ? detail.planned : planned)}
+        </li>
       </ul>
 
       <table className="visually-hidden">

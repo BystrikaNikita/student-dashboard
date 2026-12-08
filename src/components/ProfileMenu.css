@@ -21,8 +21,11 @@
       box-shadow 0.15s ease;
   }
 
-  .profile__button:hover {
-    --profile-button-shadow: var(--hover-border);
+  /* Not on touch screens, where hover sticks after a tap. */
+  @media (hover: hover) {
+    .profile__button:hover {
+      --profile-button-shadow: var(--hover-border);
+    }
   }
 
   .profile__button:has(+ :popover-open) {

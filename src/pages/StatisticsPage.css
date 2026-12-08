@@ -1,4 +1,28 @@
 @layer components {
+  /* Fixed width per item: if shorter numbers let the legend fit on one line,
+     the chart would move away from under the pointer. */
+  .week-legend li {
+    min-inline-size: 11rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Mobile: the legend sits in one row under the chart, as on the overview. */
+  @media (max-width: 48rem) {
+    /* The title and legend become items of the panel, so the legend can move. */
+    .panel__header:has(.week-legend) {
+      display: contents;
+    }
+
+    .week-legend {
+      order: 1;
+    }
+
+    /* Under the chart a change in width can't move the bars. */
+    .week-legend li {
+      min-inline-size: 0;
+    }
+  }
+
   .statistics {
     container: statistics / inline-size;
     display: grid;
