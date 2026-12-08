@@ -9,21 +9,11 @@
 
   .study-time__figure {
     display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-100);
-    color: var(--text-secondary);
   }
 
   .study-time__figure strong {
     color: var(--text-primary);
     font-variant-numeric: tabular-nums;
-  }
-
-  /* Always on its own line: if the text only wrapped for some bars, the chart
-     would move away from under the pointer and the block would keep jumping. */
-  .study-time__figure span {
-    flex-basis: 100%;
   }
 
   .chart {

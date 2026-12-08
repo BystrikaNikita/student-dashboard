@@ -234,10 +234,6 @@
       line-height: 1rem;
     }
 
-    .app .sidebar__item > span {
-      opacity: 1;
-    }
-
     .app .timer {
       position: fixed;
       inset: auto var(--space-200) 5.5rem;

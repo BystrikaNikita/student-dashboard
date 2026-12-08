@@ -41,9 +41,12 @@
     transition: opacity 0.2s ease;
   }
 
-  .sidebar[data-collapsed='true'] .sidebar__name,
-  .sidebar[data-collapsed='true'] .sidebar__item > span {
-    opacity: 0;
+  /* Desktop only: the mobile tab bar always shows its labels. */
+  @media (width > 48rem) {
+    .sidebar[data-collapsed='true'] .sidebar__name,
+    .sidebar[data-collapsed='true'] .sidebar__item > span {
+      opacity: 0;
+    }
   }
 
   .sidebar__list {
