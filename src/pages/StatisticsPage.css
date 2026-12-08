@@ -135,9 +135,81 @@
     background: var(--status-overdue);
   }
 
+  .module-time__percent {
+    display: flex;
+    align-items: center;
+    gap: var(--space-050);
+  }
+
+  /* Only in the card layout; the table shows "behind" with its bar colour. */
+  .module-time__percent svg {
+    display: none;
+  }
+
+  /* Narrow: every row becomes a card like the compact module card. */
   @container module-time (max-width: 32rem) {
-    .module-time__extra {
+    .module-time :is(table, caption, tbody, tr, th, td) {
+      display: block;
+    }
+
+    .module-time .module-time__extra {
       display: none;
+    }
+
+    /* Column headers stay available for screen readers. */
+    .module-time thead {
+      position: absolute;
+      inline-size: 0.0625rem;
+      block-size: 0.0625rem;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .module-time tbody {
+      display: grid;
+      gap: var(--space-150);
+    }
+
+    .module-time tr {
+      padding: var(--space-200);
+      border-radius: var(--radius-tile);
+      background: var(--bg-soft);
+    }
+
+    .module-time th,
+    .module-time td {
+      padding: 0;
+    }
+
+    .module-time tbody th {
+      font-weight: 600;
+    }
+
+    .module-time__hours {
+      color: var(--text-meta-aa);
+      font-size: var(--type-small-size);
+    }
+
+    .module-time__hours::after {
+      content: ' gestudeerd';
+    }
+
+    .module-time__norm {
+      margin-block-start: var(--space-150);
+    }
+
+    .module-time .module-time__norm .module-time__bar > span {
+      background: var(--text-secondary);
+    }
+
+    .module-time [data-behind] .module-time__norm {
+      color: var(--text-primary);
+    }
+
+    .module-time__percent svg {
+      display: block;
+      color: var(--status-overdue);
     }
   }
 

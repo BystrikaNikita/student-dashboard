@@ -39,7 +39,6 @@
   }
   .modules {
     grid-area: modules;
-    container: modules / inline-size;
   }
 
   .panel {
@@ -93,22 +92,6 @@
 
   .modules__grid > li {
     display: grid;
-  }
-
-  /* Narrow: modules as a horizontal carousel with native scroll snapping. */
-  @container modules (max-width: 30rem) {
-    .modules__grid {
-      grid-auto-flow: column;
-      grid-template-columns: none;
-      grid-auto-columns: 85%;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-block-end: var(--space-100);
-    }
-
-    .modules__grid > li {
-      scroll-snap-align: start;
-    }
   }
 
   @media (max-width: 48rem) {

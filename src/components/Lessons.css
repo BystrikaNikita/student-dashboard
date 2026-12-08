@@ -216,20 +216,68 @@
     text-decoration: underline;
   }
 
+  /* Still a native checkbox, drawn round like the other controls. */
   .lesson__check {
-    inline-size: 1.25rem;
-    block-size: 1.25rem;
-    accent-color: var(--primary);
+    appearance: none;
+    display: grid;
+    flex-shrink: 0;
+    place-content: center;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+    margin: 0;
+    border: 0.09375rem solid var(--text-meta-aa);
+    border-radius: var(--radius-round);
     cursor: pointer;
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      scale 0.15s ease;
+  }
+
+  /* Pressed: the circle gives way a little, then comes back. */
+  .lesson__check:active {
+    scale: 0.88;
+  }
+
+  /* The check mark: two borders of a rotated box. */
+  .lesson__check::before {
+    content: '';
+    inline-size: 0.3125rem;
+    block-size: 0.625rem;
+    margin-block-end: 0.125rem;
+    border: solid var(--text-on-dark);
+    border-width: 0 0.125rem 0.125rem 0;
+    rotate: 45deg;
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity 0.15s ease,
+      transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Hover colours the edge itself, instead of adding a second ring inside. */
+  .lesson__check:hover {
+    border-color: var(--primary);
   }
 
   .lesson__check:checked {
-    animation: check-pop 0.3s ease;
+    border-color: var(--primary);
+    background: var(--primary);
   }
 
-  @keyframes check-pop {
-    50% {
-      scale: 1.35;
+  .lesson__check:checked::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* High contrast mode drops backgrounds: use the system checkbox there. */
+  @media (forced-colors: active) {
+    .lesson__check {
+      appearance: auto;
+    }
+
+    .lesson__check::before {
+      display: none;
     }
   }
 

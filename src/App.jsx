@@ -10,13 +10,13 @@ import Timer from './components/Timer'
 import YearCard from './components/YearCard'
 import { moduleDetails } from './data/moduleDetails'
 import { activeTimer, years, navigation } from './data/modules'
+import { dashboardModules } from './data/dashboard'
 import {
   user,
   notifications,
   recentSearches,
   quickLinks,
   searchIndex,
-  searchModules,
 } from './data/topbar'
 import { studyBlocks, unplannedTasks } from './data/calendar'
 import { ranges, studyWeeks } from './data/statistics'
@@ -93,7 +93,7 @@ function App() {
   )
   const eyebrow =
     active === 'statistics'
-      ? `Semester 1 · week ${shownWeeks[0].week} – ${shownWeeks.at(-1).week}`
+      ? `Semester 1 · week ${[...new Set([shownWeeks[0].week, shownWeeks.at(-1).week])].join(' – ')}`
       : heading.eyebrow
 
   return (
@@ -109,7 +109,7 @@ function App() {
                 variant="soft"
                 icon="chevron-left"
                 label="Terug naar modules"
-                onClick={() => window.location.assign('/modules')}
+                href="/modules"
               />
             )}
             <div className="app__header">
@@ -137,7 +137,7 @@ function App() {
               index={searchIndex}
               recent={recentSearches}
               quickLinks={quickLinks}
-              modules={searchModules}
+              modules={dashboardModules.slice(0, 3)}
             />
             <ThemeToggle />
             <Notifications items={notifications} />

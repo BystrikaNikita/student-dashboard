@@ -129,9 +129,3 @@ export const quickLinks = [
     tone: 'resit',
   },
 ]
-
-export const searchModules = [
-  { name: 'Visual Design', credits: 3, percent: 50, status: 'behind' },
-  { name: 'Data & Statistiek', credits: 6, percent: 40, status: 'behind' },
-  { name: 'Interaction Design', credits: 6, percent: 90, status: 'on-track' },
-]

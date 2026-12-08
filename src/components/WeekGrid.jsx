@@ -18,7 +18,7 @@ const KIND_LABEL = {
  * Week planner. The markup is one list per day, so it reads well for screen
  * readers; on wide containers CSS grid places every event on its time.
  */
-export default function WeekGrid({ days, now, onRemove }) {
+export default function WeekGrid({ days, now, onRemove, removeRef }) {
   return (
     <div className="week">
       <div className="week__axis type-small" aria-hidden="true">
@@ -86,7 +86,7 @@ export default function WeekGrid({ days, now, onRemove }) {
                   {(e.kind === 'planned' || e.kind === 'done') && (
                     <button
                       type="button"
-                      id={`remove-${e.id}`}
+                      ref={removeRef(e.id)}
                       className="remove-button event__remove"
                       aria-label={`Verwijderen: ${e.title}, ${day.label} ${day.number}, ${e.start}`}
                       onClick={() => onRemove(e)}

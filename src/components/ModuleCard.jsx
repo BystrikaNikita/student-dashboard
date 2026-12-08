@@ -17,6 +17,7 @@ const STATUS = {
  * link); the start button is separate from that link, as in the design.
  * Status sits next to the percentage and is never shown by colour alone: icon
  * shape (warning / check) plus text for screen readers and as a tooltip.
+ * `compact` (search dialog) leaves out the cover and the next task.
  */
 export default function ModuleCard({
   module,
@@ -27,6 +28,8 @@ export default function ModuleCard({
   task,
   href = `/modules/${slugify(name)}`,
   timer,
+  compact = false,
+  linkProps,
 }) {
   const isActive = timer?.isActive(task.title) ?? false
   const state =
@@ -35,11 +38,11 @@ export default function ModuleCard({
 
   return (
     <article className={`module-card module-card--${state}`}>
-      <ModuleCover module={module} />
+      {!compact && <ModuleCover module={module} />}
 
       <div className="module-card__title">
         <h3 className="type-h2">
-          <a className="module-card__link" href={href}>
+          <a {...linkProps} className="module-card__link" href={href}>
             {name}
           </a>
         </h3>
@@ -55,25 +58,29 @@ export default function ModuleCard({
         </p>
       </div>
 
-      <hr className="module-card__divider" />
+      {!compact && (
+        <>
+          <hr className="module-card__divider" />
 
-      <div className="module-card__task">
-        <div className="module-card__task-text">
-          <p className="module-card__label type-label">Volgende taak</p>
-          <p className="type-body-strong">{task.title}</p>
-          <p
-            className={`type-small module-card__date${task.isOverdue ? ' module-card__date--overdue' : ''}`}
-          >
-            {task.date}
-          </p>
-        </div>
-        <IconButton
-          variant={isActive ? 'primary' : 'soft'}
-          icon={isActive ? 'pause' : 'start'}
-          label={`${isActive ? 'Pauzeer' : 'Start'} timer voor ${task.title}`}
-          onClick={() => timer?.play(task.title, name)}
-        />
-      </div>
+          <div className="module-card__task">
+            <div className="module-card__task-text">
+              <p className="module-card__label type-label">Volgende taak</p>
+              <p className="type-body-strong">{task.title}</p>
+              <p
+                className={`type-small module-card__date${task.isOverdue ? ' module-card__date--overdue' : ''}`}
+              >
+                {task.date}
+              </p>
+            </div>
+            <IconButton
+              variant={isActive ? 'primary' : 'soft'}
+              icon={isActive ? 'pause' : 'start'}
+              label={`${isActive ? 'Pauzeer' : 'Start'} timer voor ${task.title}`}
+              onClick={() => timer?.play(task.title, name)}
+            />
+          </div>
+        </>
+      )}
     </article>
   )
 }

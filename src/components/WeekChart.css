@@ -16,7 +16,7 @@
   }
 
   /* Taller bars than in the study chart, so more pairs: 40 of pathLength 100. */
-  .week-chart .chart__planned {
+  .week-chart .plan-bar > .chart__planned {
     stroke-dasharray: 1.25 1.25;
   }
 
@@ -27,6 +27,7 @@
 
   .week-chart__slot:hover .chart__done {
     fill: var(--primary-hover);
+    stroke: var(--primary-hover);
   }
 
   .week-chart text {
