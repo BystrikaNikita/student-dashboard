@@ -1,13 +1,22 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Icon from './Icon'
 import './Sidebar.css'
+
+const STORAGE_KEY = 'sidebar-collapsed'
 
 /**
  * Sidebar 2.0 — expanded (14.5rem) or collapsed (4.75rem). The edge button only
  * appears on hover or focus of the right edge. Active page: aria-current.
+ * Collapsed or expanded is remembered in localStorage.
  */
 export default function Sidebar({ items, active, onNavigate }) {
-  const [isCollapsed, setIsCollapsed] = useState(false)
+  const [isCollapsed, setIsCollapsed] = useState(
+    () => localStorage.getItem(STORAGE_KEY) === 'true',
+  )
+
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, isCollapsed)
+  }, [isCollapsed])
 
   return (
     <aside className="sidebar" data-collapsed={isCollapsed}>

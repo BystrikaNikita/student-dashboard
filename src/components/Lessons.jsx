@@ -23,9 +23,7 @@ export default function Lessons({ weeks, doneItems, onToggleItem }) {
         <h2 id="lessons-title" className="type-h2">
           Lesinhoud
         </h2>
-        <p className="type-small lessons__meta">
-          {weeks.length} weken · theorie, labo en zelfstudie
-        </p>
+        <p className="type-small lessons__meta">{weeks.length} weken</p>
         <fieldset className="lessons__filter">
           <legend className="visually-hidden">Filter op type</legend>
           {[['all', { label: 'Alles' }], ...Object.entries(TYPES)].map(

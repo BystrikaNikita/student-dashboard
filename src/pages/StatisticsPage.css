@@ -1,4 +1,28 @@
 @layer components {
+  /* Fixed width per item: if shorter numbers let the legend fit on one line,
+     the chart would move away from under the pointer. */
+  .week-legend li {
+    min-inline-size: 11rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Mobile: the legend sits in one row under the chart, as on the overview. */
+  @media (max-width: 48rem) {
+    /* The title and legend become items of the panel, so the legend can move. */
+    .panel__header:has(.week-legend) {
+      display: contents;
+    }
+
+    .week-legend {
+      order: 1;
+    }
+
+    /* Under the chart a change in width can't move the bars. */
+    .week-legend li {
+      min-inline-size: 0;
+    }
+  }
+
   .statistics {
     container: statistics / inline-size;
     display: grid;
@@ -56,17 +80,18 @@
   }
 
   .insight__action {
+    --insight-action-bg: var(--primary);
     display: flex;
     align-items: center;
     gap: var(--space-100);
     margin-block-start: auto;
     padding: var(--space-150) var(--space-250);
     border-radius: var(--radius-round);
-    background: var(--primary);
+    background: var(--insight-action-bg);
   }
 
   .insight__action:hover {
-    background: var(--primary-hover);
+    --insight-action-bg: var(--primary-hover);
   }
 
   .insight :focus-visible {
@@ -105,10 +130,11 @@
   }
 
   .module-time__norm {
+    --module-time-norm-color: var(--text-secondary);
     display: flex;
     align-items: center;
     gap: var(--space-100);
-    color: var(--text-secondary);
+    color: var(--module-time-norm-color);
   }
 
   .module-time__bar {
@@ -121,18 +147,19 @@
   }
 
   .module-time__bar > span {
+    --module-time-bar-bg: var(--status-on-track);
     display: block;
     block-size: 100%;
     border-radius: inherit;
-    background: var(--status-on-track);
+    background: var(--module-time-bar-bg);
   }
 
   .module-time [data-behind] .module-time__norm {
-    color: var(--status-overdue);
+    --module-time-norm-color: var(--status-overdue);
   }
 
   .module-time [data-behind] .module-time__bar > span {
-    background: var(--status-overdue);
+    --module-time-bar-bg: var(--status-overdue);
   }
 
   .module-time__percent {
@@ -200,11 +227,11 @@
     }
 
     .module-time .module-time__norm .module-time__bar > span {
-      background: var(--text-secondary);
+      --module-time-bar-bg: var(--text-secondary);
     }
 
     .module-time [data-behind] .module-time__norm {
-      color: var(--text-primary);
+      --module-time-norm-color: var(--text-primary);
     }
 
     .module-time__percent svg {
@@ -227,17 +254,18 @@
   }
 
   .credits__bar > span {
+    --credits-segment-bg: var(--line);
     flex-basis: 0;
     border-radius: var(--radius-round);
-    background: var(--line);
+    background: var(--credits-segment-bg);
   }
 
   .credits__bar [data-kind='earned'] {
-    background: var(--chart-earned);
+    --credits-segment-bg: var(--chart-earned);
   }
 
   .credits__bar [data-kind='active'] {
-    background: var(--primary);
+    --credits-segment-bg: var(--primary);
   }
 
   .credits__list > div {

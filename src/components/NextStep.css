@@ -36,14 +36,15 @@
     margin-block-start: var(--space-200);
   }
 
+  /* Overrides variables of .button (Button.css). */
   .next-step .next-step__later {
     anchor-name: --plan-later;
-    background: color-mix(in oklch, var(--text-on-dark) 12%, transparent);
-    color: var(--text-on-dark);
+    --button-bg: color-mix(in oklch, var(--text-on-dark) 12%, transparent);
+    --button-color: var(--text-on-dark);
   }
 
   .next-step .next-step__later:hover {
-    background: color-mix(in oklch, var(--text-on-dark) 22%, transparent);
+    --button-bg: color-mix(in oklch, var(--text-on-dark) 22%, transparent);
   }
 
   .next-step :focus-visible {

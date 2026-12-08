@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Icon from '../components/Icon'
 import WeekChart from '../components/WeekChart'
 import {
@@ -10,6 +11,7 @@ import {
   studyWeeks,
 } from '../data/statistics'
 import { periods } from '../data/dashboard'
+import { user } from '../data/topbar'
 import { formatHours } from '../utils/format'
 import './StatisticsPage.css'
 
@@ -17,6 +19,7 @@ const average = (list, field) =>
   list.reduce((sum, w) => sum + w[field], 0) / list.length
 
 export default function StatisticsPage({ rangeId }) {
+  const [selected, setSelected] = useState(null)
   const range = ranges.find((r) => r.id === rangeId)
   const weeks = studyWeeks.slice(-range.weeks)
   const current = studyWeeks.at(-1)
@@ -41,6 +44,12 @@ export default function StatisticsPage({ rangeId }) {
         shown: weeks.includes(w),
         current: w === current,
       }))
+  // A bar that the new period hides is no longer selected.
+  const detail = slots[selected]?.shown ? slots[selected] : null
+  const legendValue = (field, averageValue) => {
+    if (detail) return formatHours(detail[field])
+    return isWeek ? formatHours(current[field]) : `gem. ${averageValue}`
+  }
   const behind = keyFigures.modulesTotal - keyFigures.modulesOnTrack
 
   const figures = [
@@ -90,16 +99,15 @@ export default function StatisticsPage({ rangeId }) {
             <h2 id="week-time-title" className="type-h2">
               Studietijd per {isWeek ? 'dag' : 'week'}
             </h2>
-            <ul className="legend type-small-medium">
+            <ul
+              className="legend type-small-medium week-legend"
+              aria-live="polite"
+            >
               <li data-kind="done">
-                Gedaan ·{' '}
-                {isWeek ? formatHours(current.done) : `gem. ${averageDone}`}
+                Gedaan · {legendValue('done', averageDone)}
               </li>
               <li data-kind="planned">
-                Gepland ·{' '}
-                {isWeek
-                  ? formatHours(current.planned)
-                  : `gem. ${averagePlanned}`}
+                Gepland · {legendValue('planned', averagePlanned)}
               </li>
             </ul>
           </div>
@@ -107,6 +115,8 @@ export default function StatisticsPage({ rangeId }) {
             slots={slots}
             caption={`Studietijd per ${isWeek ? 'dag, deze week' : 'week'}`}
             unit={isWeek ? 'Dag' : 'Week'}
+            selected={selected}
+            onSelect={setSelected}
           />
         </section>
 
@@ -215,7 +225,7 @@ export default function StatisticsPage({ rangeId }) {
           <p className="credits__total">
             <strong className="type-figure">{credits.earned}</strong>{' '}
             <span className="type-small">
-              / {credits.total} sp · Bachelor MCT
+              / {credits.total} sp · {user.degree}
             </span>
           </p>
           <div className="credits__bar" aria-hidden="true">

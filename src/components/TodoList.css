@@ -25,10 +25,13 @@
   }
 
   .filter {
+    --filter-bg: var(--bg-soft);
+    --filter-color: currentColor;
     padding: var(--space-100) var(--space-150);
     border-radius: var(--radius-round);
-    background: var(--bg-soft);
+    background: var(--filter-bg);
     cursor: pointer;
+    color: var(--filter-color);
     transition:
       background-color 0.2s ease,
       color 0.2s ease,
@@ -40,8 +43,8 @@
   }
 
   .filter:has(:checked) {
-    background: var(--bg-hero);
-    color: var(--text-on-dark);
+    --filter-bg: var(--bg-hero);
+    --filter-color: var(--text-on-dark);
   }
 
   .filter:has(:focus-visible) {
@@ -119,13 +122,15 @@
   }
 
   .task__sub {
-    color: var(--text-meta-aa);
+    --task-meta-color: var(--text-meta-aa);
+    color: var(--task-meta-color);
   }
 
   .task__duration {
+    --task-meta-color: var(--text-secondary);
     display: flex;
     align-items: center;
     gap: var(--space-050);
-    color: var(--text-secondary);
+    color: var(--task-meta-color);
   }
 }

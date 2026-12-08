@@ -26,20 +26,22 @@ import CalendarPage from './pages/CalendarPage'
 import ModulePage from './pages/ModulePage'
 import Overview from './pages/Overview'
 import StatisticsPage from './pages/StatisticsPage'
-import Styleguide from './pages/Styleguide'
 import './App.css'
+
+const behind = dashboardModules.filter((m) => m.status === 'behind').length
 
 const HEADINGS = {
   overview: {
     eyebrow: 'Dinsdag 17 november · week 10',
     title: (
       <>
-        Hoi Nikita<span className="app__long">, dit is je week</span>
+        Hoi {user.name.split(' ')[0]}
+        <span className="app__long">, dit is je week</span>
       </>
     ),
   },
   modules: {
-    eyebrow: 'Bachelor MCT · 30 sp bezig dit academiejaar',
+    eyebrow: `30 sp dit jaar · ${behind} lopen achter`,
     title: 'Mijn modules',
   },
   calendar: {
@@ -72,8 +74,6 @@ function App() {
       moduleDetails[slug]?.name ?? PAGE_TITLES[page] ?? PAGE_TITLES.overview
     document.title = `${name} · Studieplan`
   }, [route])
-
-  if (route === 'styleguide') return <Styleguide />
 
   const [section, slug] = route.split('/')
   const active = section in HEADINGS ? section : 'overview'
@@ -113,25 +113,25 @@ function App() {
               />
             )}
             <div className="app__header">
-              <p className="type-small app__eyebrow">{eyebrow}</p>
+              {eyebrow && <p className="type-small app__eyebrow">{eyebrow}</p>}
               <h1 className="type-h1">{heading.title}</h1>
             </div>
           </div>
+          {active === 'statistics' && (
+            <select
+              className="app__range type-small-medium"
+              aria-label="Periode"
+              value={rangeId}
+              onChange={(e) => setRangeId(e.target.value)}
+            >
+              {ranges.map((r) => (
+                <option key={r.id} value={r.id}>
+                  {r.label}
+                </option>
+              ))}
+            </select>
+          )}
           <div className="app__top-actions">
-            {active === 'statistics' && (
-              <select
-                className="app__range type-small-medium"
-                aria-label="Periode"
-                value={rangeId}
-                onChange={(e) => setRangeId(e.target.value)}
-              >
-                {ranges.map((r) => (
-                  <option key={r.id} value={r.id}>
-                    {r.label}
-                  </option>
-                ))}
-              </select>
-            )}
             <Timer timer={timer} />
             <Search
               index={searchIndex}
@@ -193,10 +193,6 @@ function App() {
           )}
 
           {active === 'statistics' && <StatisticsPage rangeId={rangeId} />}
-
-          <a className="app__link type-small-medium" href="/styleguide">
-            Bekijk de style guide
-          </a>
         </main>
 
         <p id="no-page" popover="auto" className="demo-notice type-body">

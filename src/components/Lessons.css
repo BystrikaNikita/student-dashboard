@@ -29,19 +29,24 @@
   }
 
   .lessons__filter label {
+    --lessons-filter-bg: transparent;
+    --lessons-filter-color: var(--text-secondary);
+    --lessons-filter-shadow: none;
     padding: var(--space-050) var(--space-150);
     border-radius: var(--radius-round);
-    color: var(--text-secondary);
+    color: var(--lessons-filter-color);
     cursor: pointer;
+    background: var(--lessons-filter-bg);
+    box-shadow: var(--lessons-filter-shadow);
     transition:
       background-color 0.2s ease,
       color 0.2s ease;
   }
 
   .lessons__filter label:has(:checked) {
-    background: var(--bg-card);
-    color: var(--text-primary);
-    box-shadow: 0 0.0625rem 0.1875rem rgb(23 22 26 / 0.15);
+    --lessons-filter-bg: var(--bg-card);
+    --lessons-filter-color: var(--text-primary);
+    --lessons-filter-shadow: var(--shadow-raised);
   }
 
   .lessons__filter label:has(:focus-visible),
@@ -57,12 +62,14 @@
   }
 
   .week-block {
+    --week-block-bg: transparent;
     border-radius: var(--radius-large);
+    background: var(--week-block-bg);
     transition: background-color 0.2s ease;
   }
 
   .week-block[open] {
-    background: var(--bg-soft);
+    --week-block-bg: var(--bg-soft);
   }
 
   .week-block::details-content {
@@ -123,21 +130,23 @@
   }
 
   .chip {
+    --chip-bg: var(--primary-soft);
+    --chip-color: var(--text-primary);
     padding: var(--space-050) var(--space-100);
     border-radius: var(--radius-round);
-    background: var(--primary-soft);
-    color: var(--text-primary);
+    background: var(--chip-bg);
+    color: var(--chip-color);
     white-space: nowrap;
   }
 
   .chip[data-kind='done'] {
-    background: var(--status-on-track-soft);
-    color: var(--status-on-track);
+    --chip-bg: var(--status-on-track-soft);
+    --chip-color: var(--status-on-track);
   }
 
   .chip[data-kind='behind'] {
-    background: var(--status-overdue-soft);
-    color: var(--status-overdue);
+    --chip-bg: var(--status-overdue-soft);
+    --chip-color: var(--status-overdue);
   }
 
   .lesson {
@@ -187,14 +196,16 @@
   }
 
   .lesson__title {
+    --lesson-title-color: currentColor;
     text-decoration: line-through transparent;
+    color: var(--lesson-title-color);
     transition:
       color 0.3s ease,
       text-decoration-color 0.3s ease;
   }
 
   .lesson:has(:checked) .lesson__title {
-    color: var(--text-meta-aa);
+    --lesson-title-color: var(--text-meta-aa);
     text-decoration-color: currentColor;
   }
 
@@ -218,6 +229,8 @@
 
   /* Still a native checkbox, drawn round like the other controls. */
   .lesson__check {
+    --lesson-check-bg: transparent;
+    --lesson-check-border: var(--text-meta-aa);
     appearance: none;
     display: grid;
     flex-shrink: 0;
@@ -225,9 +238,10 @@
     inline-size: 1.5rem;
     block-size: 1.5rem;
     margin: 0;
-    border: 0.09375rem solid var(--text-meta-aa);
+    border: 0.09375rem solid var(--lesson-check-border);
     border-radius: var(--radius-round);
     cursor: pointer;
+    background: var(--lesson-check-bg);
     transition:
       background-color 0.2s ease,
       border-color 0.2s ease,
@@ -257,12 +271,12 @@
 
   /* Hover colours the edge itself, instead of adding a second ring inside. */
   .lesson__check:hover {
-    border-color: var(--primary);
+    --lesson-check-border: var(--primary);
   }
 
   .lesson__check:checked {
-    border-color: var(--primary);
-    background: var(--primary);
+    --lesson-check-border: var(--primary);
+    --lesson-check-bg: var(--primary);
   }
 
   .lesson__check:checked::before {

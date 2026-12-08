@@ -55,14 +55,15 @@
   }
 
   .progress-card__bar {
+    --progress-card-bar-color: var(--status-on-track);
     display: flex;
     align-items: center;
     gap: var(--space-100);
-    color: var(--status-on-track);
+    color: var(--progress-card-bar-color);
   }
 
   .progress-card__bar[data-behind='true'] {
-    color: var(--status-overdue);
+    --progress-card-bar-color: var(--status-overdue);
   }
 
   .progress-card progress {
@@ -150,7 +151,7 @@
   }
 
   .study-sheet::backdrop {
-    background: rgb(0 0 0 / 0.4);
+    background: var(--backdrop);
   }
 
   .module-tasks__header {
@@ -222,6 +223,7 @@
   .module-task {
     --task-color: var(--text-secondary);
     --task-soft: var(--bg-soft);
+    --task-title-color: currentColor;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -252,6 +254,7 @@
   .module-task[data-kind='done'] {
     --task-color: var(--status-on-track);
     --task-soft: var(--status-on-track-soft);
+    --task-title-color: var(--text-meta-aa);
   }
 
   .module-task__date {
@@ -272,8 +275,11 @@
     min-inline-size: 0;
   }
 
+  .module-task__title {
+    color: var(--task-title-color);
+  }
+
   .module-task[data-kind='done'] .module-task__title {
-    color: var(--text-meta-aa);
     text-decoration: line-through;
   }
 

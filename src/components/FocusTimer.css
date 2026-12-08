@@ -28,13 +28,15 @@
   }
 
   .focus-timer__chip {
+    --focus-timer-chip-bg: var(--status-on-track-soft);
+    --focus-timer-chip-color: var(--status-on-track);
     display: inline-flex;
     align-items: center;
     gap: 0.375rem;
     padding: var(--space-050) var(--space-100);
     border-radius: var(--radius-round);
-    background: var(--status-on-track-soft);
-    color: var(--status-on-track);
+    background: var(--focus-timer-chip-bg);
+    color: var(--focus-timer-chip-color);
   }
 
   .focus-timer__chip::before {
@@ -46,8 +48,8 @@
   }
 
   .focus-timer__chip[data-on='false'] {
-    background: var(--bg-soft);
-    color: var(--text-secondary);
+    --focus-timer-chip-bg: var(--bg-soft);
+    --focus-timer-chip-color: var(--text-secondary);
   }
 
   .focus-timer__pick {
@@ -101,18 +103,24 @@
   }
 
   .focus-timer__stop {
+    --focus-timer-stop-bg: transparent;
     padding: var(--space-150) var(--space-250);
     border-radius: var(--radius-round);
+    background: var(--focus-timer-stop-bg);
     transition: background-color 0.15s ease;
   }
 
   .focus-timer__stop:hover {
-    background: color-mix(in oklch, var(--text-on-dark) 10%, transparent);
+    --focus-timer-stop-bg: color-mix(
+      in oklch,
+      var(--text-on-dark) 10%,
+      transparent
+    );
   }
 
   .focus-timer__stop:disabled {
     opacity: var(--opacity-40);
-    background: none;
+    --focus-timer-stop-bg: none;
     cursor: default;
   }
 
