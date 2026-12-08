@@ -23,20 +23,33 @@ JavaScript: de filters zijn native radiobuttons en `:has()` verbergt de taken.
 
 Code: `src/components/TodoList.css`
 
-### 2. Periode wisselen in "Studietijd"
+### 2. Zijbalk in- en uitklappen
 
-Kies een andere week of het semester: de balken van de eigen SVG-grafiek
-schuiven, groeien en krimpen naar hun nieuwe waarde. React berekent de nieuwe
-maten, een CSS `transition` op `x`, `y`, `width` en `height` doet de animatie.
+Op desktop klik je op de rand van de navigatie (of gebruik je het toetsenbord):
+de zijbalk wordt smal, de labels faden weg en de pijl draait om. React onthoudt
+de keuze in `localStorage`, CSS `transition` doet de animatie.
 
-Code: `src/components/StudyChart.jsx` en `StudyChart.css`
+Code: `src/components/Sidebar.jsx`, `src/components/Sidebar.css`
 
-## De 2 CSS-features
+## CSS features
 
-- **`:has()`**: het aangevinkte filter bepaalt welke taken zichtbaar zijn.
-- **`@starting-style`**: geeft een taak die opnieuw verschijnt een
-  beginwaarde, zodat ze kan infaden. Samen met `transition-behavior:
-  allow-discrete` blijft ze ook zichtbaar tot de uitgaande animatie klaar is.
+### 1. `:has()`
+
+Een element kan reageren op wat er ín zit. Het filter in "Te doen & inhalen"
+kijkt welke radiobutton aangevinkt is en verbergt de andere taken. Een chip
+kleurt donker zodra zijn eigen radiobutton `:checked` is. Zo is er geen
+React-state nodig voor het filter.
+
+Code: `src/components/TodoList.css`
+
+### 2. Container queries
+
+Een component past zich aan aan de breedte van zijn eigen container, niet van
+het scherm. De weekplanner in Kalender toont in een smalle container een lijst
+per dag, en vanaf 40rem een tijdrooster met 7 kolommen. De planner hoeft zo
+niet te weten hoe breed het scherm of de zijbalk is.
+
+Code: `src/components/WeekGrid.css` (`@container planner (min-width: 40rem)`)
 
 ## View transition
 
@@ -53,6 +66,4 @@ Bij `prefers-reduced-motion` is er geen view transition.
 
 - Sommige grijze teksten en kleuren zijn aangepast om aan WCAG AA-contrast te
   voldoen, in het lichte en het donkere thema.
-- De student en de opleiding zijn fictief. Gegevens die niet in het design
-  stonden, zijn verzonnen.
 - Pagina's en bestanden die niet bestaan, tonen een melding dat dit een demo is.
