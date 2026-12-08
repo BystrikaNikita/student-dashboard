@@ -35,7 +35,8 @@ const HEADINGS = {
     eyebrow: 'Dinsdag 17 november · week 10',
     title: (
       <>
-        Hoi Nikita<span className="app__long">, dit is je week</span>
+        Hoi {user.name.split(' ')[0]}
+        <span className="app__long">, dit is je week</span>
       </>
     ),
   },

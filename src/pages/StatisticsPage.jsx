@@ -11,6 +11,7 @@ import {
   studyWeeks,
 } from '../data/statistics'
 import { periods } from '../data/dashboard'
+import { user } from '../data/topbar'
 import { formatHours } from '../utils/format'
 import './StatisticsPage.css'
 
@@ -224,7 +225,7 @@ export default function StatisticsPage({ rangeId }) {
           <p className="credits__total">
             <strong className="type-figure">{credits.earned}</strong>{' '}
             <span className="type-small">
-              / {credits.total} sp · Bachelor MCT
+              / {credits.total} sp · {user.degree}
             </span>
           </p>
           <div className="credits__bar" aria-hidden="true">

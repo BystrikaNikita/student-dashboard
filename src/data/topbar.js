@@ -1,8 +1,11 @@
 // Mock data for the top bar: notifications, user and search.
 
+const degree = 'Bachelor Digital Design'
+
 export const user = {
-  name: 'Nikita Bystrika',
-  program: 'Bachelor MCT · Jaar 2',
+  name: 'Sam Peeters',
+  degree,
+  program: `${degree} · Jaar 2`,
 }
 
 export const notifications = [
