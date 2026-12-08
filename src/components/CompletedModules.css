@@ -10,16 +10,10 @@
 
   /*
    * Closed, the card is as wide as a module card. Open, it keeps its place and
-   * grows, but stays compact: at most three columns of tiles (3 × 14rem plus
-   * gaps and padding), or two when there are only a few.
+   * grows to the end of the row.
    */
   .completed:has([open]) {
     flex-grow: 1;
-    max-inline-size: min(100%, 47rem);
-  }
-
-  .completed[data-size='few']:has([open]) {
-    max-inline-size: min(100%, 32rem);
   }
 
   /*
